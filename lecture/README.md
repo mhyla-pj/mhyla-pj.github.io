@@ -21,6 +21,8 @@ Slajd po przycisku „Cofnij” odsłania lokalną grafikę `assets/ariane-5.svg
 
 Wgraj razem `index.html`, `src/`, `assets/` i `vendor/`, zachowując ich strukturę. Dołącz `SOURCES.md` i licencje. Ścieżki są względne; można użyć podkatalogu, np. `/wyklad/`.
 
+W tym repozytorium prezentacja jest publikowana pod `/lecture/` razem ze stroną Jekylla przez `.github/workflows/jekyll.yml`. Jekyll kopiuje `lecture/index.html` i zasoby jako pliki statyczne; osobne `npm run build` nie jest potrzebne. Zachowaj plik HTML bez front matter, aby nie nakładać na niego szablonu strony. Katalog `lecture/vendor/` wraz z licencją musi być dodany do Gita. Główna reguła `.gitignore` wyklucza tylko `/vendor/` w katalogu głównym (gemy Ruby), aby nie pomijać biblioteki prezentacji. Workflow sprawdza obecność plików reveal.js w wyniku budowania przed publikacją.
+
 Drukuj z przeglądarki do PDF, z włączonymi tłami. Arkusz druku pokazuje czytelne stany podsumowujące i czysty slajd tytułowy; bez nakładania etapów animacji. Opcjonalnie dopisz `?print-pdf` do adresu przed otwarciem drukowania. PDF wymaga sprawdzenia na docelowej przeglądarce.
 
 ## Prace nad plikami

@@ -48,6 +48,14 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+      - name: Verify presentation assets
+        run: |
+          for asset in reset.css reveal.css reveal.js; do
+            test -s "_site/lecture/vendor/reveal/$asset" || {
+              echo "Missing reveal.js asset: $asset"
+              exit 1
+            }
+          done
       - name: Upload artifact
         # Automatically uploads an artifact from the './_site' directory by default
         uses: actions/upload-pages-artifact@v3
