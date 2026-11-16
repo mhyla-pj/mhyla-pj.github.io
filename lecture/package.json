@@ -1,0 +1,14 @@
+{
+  "name": "dziwne-u-mnie-dziala",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Wstęp i sześć slajdów Ariane 5 do wykładu Dziwne, u mnie działa.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs dist",
+    "check": "node scripts/verify.mjs && node scripts/check-counter.mjs"
+  }
+}

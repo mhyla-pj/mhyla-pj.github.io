@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" fill="none">
+  <g stroke="#5d9a7a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M35 350h830M90 350V75h18v275M55 75h275l-85-50H90M282 75v125m-11 0h22M150 350V115h16v235M125 115h265l-70-35H150M350 115v60"/>
+  </g>
+  <path d="M218 270h635l-43 80H300Z" fill="#172e22" stroke="#8dcca8" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#243e2e" stroke="#7adca5" stroke-width="3">
+    <rect x="320" y="222" width="82" height="47" rx="2"/><rect x="406" y="222" width="82" height="47" rx="2"/><rect x="492" y="222" width="82" height="47" rx="2"/><rect x="578" y="222" width="82" height="47" rx="2"/><rect x="664" y="222" width="82" height="47" rx="2"/>
+    <rect x="363" y="171" width="82" height="47" rx="2"/><rect x="449" y="171" width="82" height="47" rx="2"/><rect x="535" y="171" width="82" height="47" rx="2"/><rect x="621" y="171" width="82" height="47" rx="2"/>
+    <path d="M754 269v-78h58v78m-46-78v-25h34v25"/>
+  </g>
+  <path d="M334 232v27m15-27v27m15-27v27m56-27v27m15-27v27m15-27v27m56-27v27m15-27v27m15-27v27m56-27v27m15-27v27m15-27v27m56-27v27m15-27v27m15-27v27M769 207h29" stroke="#7adca5" stroke-width="2" opacity=".55"/>
+  <path d="M65 380c55-17 100 17 155 0s100 17 155 0 100 17 155 0 100 17 155 0 100 17 155 0" stroke="#7adca5" stroke-width="3" opacity=".45"/>
+<path d="M10 490h880" stroke="#7a9383" stroke-width="2"/>
+<g class="ma-cargo" fill="#4b3b21" stroke="#e4ba72" stroke-width="3"><rect x="540" y="420" width="100" height="55" rx="2"/><path d="M555 428v39m17-39v39m17-39v39m17-39v39m17-39v39"/></g>
+<g class="ma-truck"><path d="M35 468h160v-13h-65v-44h-27v44H35Z" fill="#819c8c" stroke="#c9ddd0" stroke-width="3"/><path d="M130 429h35l25 23v16h-60Z" fill="#263e30" stroke="#c9ddd0" stroke-width="3"/><path d="M140 435h20l17 17h-37Z" fill="#7adca533"/><circle cx="62" cy="477" r="12" fill="#080e0b" stroke="#a7c7b2" stroke-width="4"/><circle cx="164" cy="477" r="12" fill="#080e0b" stroke="#a7c7b2" stroke-width="4"/></g>
+<path d="M410 489v-55" stroke="#8da997" stroke-width="8"/><g class="ma-barrier"><path d="M410 434H215" stroke="#e4ba72" stroke-width="10"/><path d="M380 434h-20m-20 0h-20m-20 0h-20m-20 0h-20" stroke="#f0ede2" stroke-width="10"/></g></svg>

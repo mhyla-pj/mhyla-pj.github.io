@@ -1,0 +1,125 @@
+.reveal .sw-part { font-family: var(--mono); background-image: linear-gradient(#080e0be8,#080e0be8),url('../assets/binary-pattern.svg'); }
+.sw-part:not(.present) * { animation: none !important; transition: none !important; }
+.reveal .sw-heading { position:absolute; top:70px; left:80px; right:80px; font-size:49px; line-height:1.3; letter-spacing:-.055em; }
+.sw-departure { position:absolute; top:180px; left:365px; right:365px; display:flex; justify-content:space-between; border-bottom:2px solid #527e62; padding:15px 20px; font:28px var(--mono); opacity:0; visibility:hidden; }
+.sw-departure strong { color:var(--waiting); opacity:0; }
+.ma-handoff:is([data-step="2"],[data-step="3"]) .sw-departure { opacity:1; visibility:visible; }
+.ma-handoff[data-step="3"] .sw-departure strong { opacity:1; transition:opacity 400ms; }
+.ma-handoff[data-step="3"] .ma-southwest { opacity:1; visibility:visible; }
+.sw-network { position:absolute; top:280px; left:80px; right:80px; display:flex; justify-content:space-between; }
+.sw-airport-node { position:relative; width:250px; text-align:center; }
+.sw-airport-node > b { display:block; font-size:80px; }
+.sw-routes { position:absolute; top:-65px; width:1280px; height:180px; overflow:visible; }
+.sw-routes path { fill:none; stroke:var(--normal); stroke-width:3; opacity:0; }
+.sw-crew-scene:not([data-step="0"]) .sw-routes path { opacity:1; }
+.sw-crew-scene:is([data-step="2"],[data-step="3"]) .route-ab { opacity:.15; stroke-dasharray:10 10; }
+.sw-crew-scene[data-step="3"] .route-bc { stroke:var(--error); stroke-dasharray:10 10; }
+.sw-crew-scene.present[data-motion-step="1"] .sw-routes path { stroke-dasharray:520; animation:sw-draw 500ms ease-out both; }
+@keyframes sw-draw { from { stroke-dashoffset:520; } to { stroke-dashoffset:0; } }
+.sw-plane { width:150px; margin:15px auto; }
+.sw-crew { width:100px; margin:15px auto; font-size:24px; }
+.sw-crew-scene[data-step="3"] .node-a .sw-crew,.sw-crew-scene[data-step="3"] .node-b .sw-plane { outline:2px solid var(--waiting); outline-offset:10px; border-radius:8px; }
+.reveal .sw-no-crew { color:var(--waiting); font-size:28px; opacity:0; visibility:hidden; }
+.sw-crew-scene[data-step="3"] .sw-no-crew { opacity:1; visibility:visible; }
+.reveal .sw-caption { position:absolute; bottom:35px; left:80px; font-size:20px; color:var(--muted); }
+.sw-task-board { position:absolute; top:230px; left:190px; right:190px; display:grid; gap:18px; }
+.reveal .sw-task-board p { margin:0; padding:12px 24px; border-left:3px solid var(--normal); background:#15251b; font-size:31px; }
+.sw-task-board .task-new { display:none; }
+.sw-tasks[data-step="1"] .task-done { display:none; }
+.sw-tasks[data-step="1"] .task-new { display:block; }
+.sw-tasks.present[data-motion-step="1"] .task-new { animation:sw-task 280ms ease-out var(--delay) both; }
+@keyframes sw-task { from { opacity:0; transform:translateY(15px); } to { opacity:1; transform:none; } }
+.sw-capacity { position:absolute; top:250px; left:120px; right:120px; }
+.reveal .sw-capacity p { font-size:36px; line-height:1.5; margin:0 0 35px; }
+.sw-capacity .capacity-after { display:none; }
+.capacity-track { width:100%; height:55px; background:#17251d; }
+.capacity-track > div { width:100%; height:100%; background:var(--normal); transition:width 500ms; }
+.sw-rebuild[data-step="1"] .capacity-track > div { width:37.5%; }
+.sw-rebuild[data-step="1"] .capacity-before { display:none; }
+.sw-rebuild[data-step="1"] .capacity-after { display:block; }
+.sw-regroup { display:flex; gap:100px; margin-top:50px; font-size:30px; color:var(--normal); visibility:hidden; }
+.sw-rebuild[data-step="1"] .sw-regroup { visibility:visible; }
+.sw-rebuild.present[data-motion-step="1"] .sw-regroup span { animation:sw-regroup 600ms ease-in-out both; }
+@keyframes sw-regroup { 0%,100% { transform:none; } 50% { transform:translateX(25px); } }
+.sw-impact { position:absolute; top:200px; left:80px; right:80px; text-align:center; display:none; }
+.sw-impact strong { font-size:150px; letter-spacing:-.07em; }
+.reveal .sw-impact p { font-size:36px; margin:12px 0; }
+.reveal .sw-impact .sw-passengers { margin-top:55px; font-size:40px; line-height:1.5; visibility:hidden; }
+.sw-rebuild:is([data-step="2"],[data-step="3"]) .sw-capacity { display:none; }
+.sw-rebuild:is([data-step="2"],[data-step="3"]) .sw-impact { display:block; }
+.sw-rebuild[data-step="3"] .sw-passengers { visibility:visible; }
+.sw-faa-status { position:absolute; top:210px; left:80px; right:80px; height:70px; }
+.reveal .sw-faa-status p { position:absolute; margin:0; font-size:40px; visibility:hidden; }
+.faa-stop { color:var(--waiting); }
+.faa-go { color:var(--normal); }
+.sw-faa[data-step="1"] .faa-stop,.sw-faa[data-step="2"] .faa-go { visibility:visible; }
+.sw-runway { position:absolute; top:400px; left:250px; right:80px; height:100px; background:#23312a; border-block:2px solid #7b9384; }
+.runway-markings { position:absolute; top:48px; width:100%; border-top:3px dashed #9caf9f; }
+.faa-taxiway { position:absolute; top:530px; left:80px; width:390px; height:70px; background:#18271e; border-block:1px solid #527e62; }
+.faa-taxiway::after { content:""; position:absolute; right:0; bottom:0; width:70px; height:100px; background:#18271e; }
+.faa-hold-line { position:absolute; top:532px; left:355px; width:7px; height:66px; border-left:2px solid var(--waiting); border-right:2px dashed var(--waiting); }
+.faa-waiting { position:absolute; top:510px; left:110px; width:220px; }
+.faa-waiting svg { display:block; width:100%; transform:scaleX(-1); }
+.faa-landing { position:absolute; top:413px; left:390px; width:220px; opacity:0; }
+.faa-landing svg { display:block; width:100%; }
+.sw-faa:not([data-step="0"]) .faa-landing { opacity:1; }
+.sw-faa.present[data-motion-step="1"] .faa-landing { animation:sw-land 1100ms ease-out both; }
+@keyframes sw-land {
+  0% { transform:translate(700px,-65px); }
+  45% { transform:translate(400px,0); }
+  100% { transform:translate(0,0); }
+}
+.reveal .sw-final-question { margin-top:55px; font-size:48px; line-height:1.4; color:var(--waiting); opacity:0; visibility:hidden; transition:opacity 400ms,visibility 400ms; }
+.sw-final[data-step="1"] .sw-final-question { opacity:1; visibility:visible; }
+.format-classic .sw-heading { top:90px; }
+.format-classic .sw-network { top:390px; }
+.format-classic .sw-task-board { top:310px; }
+.format-classic .sw-capacity { top:360px; }
+.format-classic .sw-impact { top:310px; }
+.format-classic .sw-faa-status { top:290px; }
+.format-classic .sw-runway { top:550px; }
+.format-classic .faa-waiting { top:660px; }
+.format-classic .faa-landing { top:563px; }
+.format-classic .faa-taxiway { top:680px; }
+.format-classic .faa-hold-line { top:682px; }
+.format-classic .sw-departure { top:265px; }
+@media (prefers-reduced-motion:reduce) { .sw-part *,.sw-departure * { animation:none !important; transition:none !important; } }
+@media print {
+ .sw-departure,.sw-departure strong,.ma-handoff .ma-southwest { opacity:1!important; visibility:visible!important; }
+ .sw-crew-scene .sw-routes path { opacity:1!important; }
+ .sw-crew-scene .route-ab { opacity:.15!important; }
+ .sw-crew-scene .route-bc { stroke:var(--error); }
+ .sw-no-crew,.sw-passengers,.faa-go,.sw-final-question { opacity:1!important; visibility:visible!important; }
+ .sw-tasks .task-done,.sw-rebuild .sw-capacity,.sw-faa .faa-stop { display:none!important; }
+ .sw-tasks .task-new,.sw-rebuild .sw-impact { display:block!important; }
+ .faa-landing { opacity:1!important; }
+}
+
+.sw-cancelled-route { position:absolute; top:-30px; left:865px; font-size:24px; color:var(--error); visibility:hidden; }
+.sw-crew-scene[data-step="3"] .sw-cancelled-route { visibility:visible; }
+@media print { .sw-cancelled-route { visibility:visible!important; } }
+
+/* Przejście staje się otwarciem historii Southwest. */
+.ma-handoff .ma-heading { height:70px; }
+.ma-handoff .ma-heading > span { position:absolute; top:0; left:0; right:0; transition:opacity 400ms,visibility 400ms; }
+.sw-opening-heading { opacity:0; visibility:hidden; }
+.ma-handoff:is([data-step="2"],[data-step="3"]) .sw-opening-heading { opacity:1; visibility:visible; }
+.ma-handoff:is([data-step="2"],[data-step="3"]) .sw-handoff-heading { opacity:0; visibility:hidden; }
+.ma-handoff .ma-southwest { display:none; }
+.sw-plan-label { position:absolute; top:-125px; left:0; right:0; text-align:center; font-size:25px; color:var(--muted); opacity:0; visibility:hidden; }
+.sw-crew-scene:not([data-step="0"]) .sw-plan-label { opacity:1; visibility:visible; }
+.sw-routes { top:-100px; }
+.sw-cancelled-route { top:-70px; left:850px; }
+.sw-plane svg { transform:scaleX(-1); }
+.sw-task-origin { position:absolute; top:195px; left:190px; right:190px; display:flex; justify-content:space-between; align-items:center; font-size:25px; color:var(--muted); }
+.sw-task-origin span:nth-of-type(2) { color:var(--waiting); }
+.sw-task-origin b { font-size:30px; }
+.sw-tasks .sw-task-board { top:300px; }
+.sw-tasks.present[data-step="0"] .task-done { animation:sw-source-task 600ms ease-out both; }
+@keyframes sw-source-task { from { opacity:0; transform:translateY(-30px); border-color:var(--waiting); } to { opacity:1; transform:none; border-color:var(--normal); } }
+.format-classic .sw-task-origin { top:285px; }
+.format-classic .sw-tasks .sw-task-board { top:410px; }
+@media print {
+ .sw-opening-heading,.sw-plan-label { opacity:1!important; visibility:visible!important; }
+ .sw-handoff-heading { display:none; }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="none">
+  <defs><radialGradient id="mars-light" cx=".32" cy=".28" r=".8"><stop stop-color="#dca16d"/><stop offset=".55" stop-color="#b76644"/><stop offset="1" stop-color="#54291f"/></radialGradient><clipPath id="mars-disc"><circle cx="320" cy="320" r="301"/></clipPath></defs>
+  <circle cx="320" cy="320" r="301" fill="url(#mars-light)"/>
+  <g clip-path="url(#mars-disc)"><path d="M44 280c85-56 112-43 175-7 57 32 102 11 155-17 61-32 128-18 223 44l14 49c-101-48-156-67-235-34-63 27-116 40-180 6-52-27-97-31-150 0Z" fill="#713b2b" opacity=".27"/><path d="m149 335 97-7 24 29 80-10 76 40-95-17-56 14-38-30Z" fill="#66392c" opacity=".5"/><g stroke="#713b2b" opacity=".25" stroke-width="5"><ellipse cx="202" cy="183" rx="28" ry="19"/><ellipse cx="420" cy="212" rx="16" ry="13"/><ellipse cx="393" cy="461" rx="32" ry="25"/><ellipse cx="199" cy="445" rx="13" ry="11"/><ellipse cx="485" cy="360" rx="22" ry="18"/></g><path d="M195 39c91-35 171-23 237 4-108-4-140 12-208 15Z" fill="#f2d7ae" opacity=".45"/></g>
+</svg>

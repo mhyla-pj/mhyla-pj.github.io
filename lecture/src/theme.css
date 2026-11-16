@@ -1,0 +1,179 @@
+:root {
+  color-scheme: dark;
+  --bg: #080e0b;
+  --r-background-color: #080e0b;
+  --surface: #1c2420;
+  --line: #36483d;
+  --text: #eef5ef;
+  --muted: #a0b4a6;
+  --normal: #7adca5;
+  --waiting: #e4ba72;
+  --error: #ef8c85;
+  --mono: 'JetBrains Mono', monospace;
+  --slide-height: 810px;
+  --scene-height: 810px;
+  --meeting-top: 225px;
+  --service-top: 320px;
+  --connectors-top: 390px;
+  --outcomes-top: 515px;
+  --photo-caption-bottom: 108px;
+  --duration: 450ms;
+}
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--bg); color: var(--text); }
+body { font-family: 'Manrope', sans-serif; -webkit-font-smoothing: antialiased; }
+[hidden] { display: none !important; }
+#presentation { position: absolute; inset: 0; width: 100%; height: 100%; }
+.reveal { color: var(--text); font-family: 'Manrope', sans-serif; font-size: 32px; }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { height: var(--scene-height); padding: 0; overflow: hidden; text-align: left; background-color: var(--bg); background-image: url('../assets/binary-pattern.svg'); background-position: center; background-size: cover; }
+.reveal h1, .reveal h2, .reveal h3, .reveal p, .reveal figure { margin: 0; }
+.reveal h1, .reveal h2, .reveal h3 { font-family: inherit; font-weight: 650; text-transform: none; }
+.reveal p { line-height: 1.4; }
+.reveal .fragment { transition-duration: var(--duration); }
+.reveal .state-marker { position: absolute; width: 1px; height: 1px; bottom: 0; left: 0; pointer-events: none; }
+.reveal .state-marker.visible { opacity: 0; visibility: hidden; }
+
+/* 01 — stylizowane okna macOS. Kropki są częścią ilustracji, nie kontrolkami. */
+.application-pair { position: absolute; top: 50%; left: 80px; right: 80px; transform: translateY(-50%); display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.application-window { height: 424px; background: #1d2421; border: 1px solid #82958a45; border-radius: 15px; overflow: hidden; box-shadow: 0 32px 75px #0008, 0 3px 8px #0005, inset 0 0 0 1px #ffffff05; transition: border-color var(--duration); }
+.application-header { position: relative; height: 62px; padding: 0 22px; display: flex; align-items: center; background: #2b322f; border-bottom: 1px solid #0007; box-shadow: inset 0 1px 0 #ffffff0d; }
+.reveal .application-header h2 { position: absolute; left: 50%; transform: translateX(-50%); font-size: 25px; letter-spacing: -.015em; font-weight: 600; color: #e0e8e2; }
+.window-controls { display: flex; align-items: center; gap: 9px; }
+.window-controls i { display: block; width: 15px; height: 15px; border-radius: 50%; border: 1px solid #0002; box-shadow: inset 0 1px 1px #ffffff16; }
+.window-close { background: #ff5f57; }
+.window-minimize { background: #febc2e; }
+.window-zoom { background: #28c840; }
+.application-body { height: 360px; position: relative; }
+.service-icon { position: absolute; top: 37px; left: 50%; transform: translateX(-50%); width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 7px 10px #0003); }
+.status-state { position: absolute; inset: 151px 0 29px; padding: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; transition: opacity var(--duration), visibility var(--duration); }
+.reveal .status-state p { font-family: var(--mono); font-size: 30px; letter-spacing: -.05em; font-weight: 400; white-space: nowrap; }
+.loading-indicator { height: 30px; width: 30px; border-radius: 50%; border: 2px solid #e4ba7226; border-top-color: var(--waiting); border-right-color: var(--waiting); }
+.connection-scene.present[data-step="0"] .loading-indicator { animation: loading-turn 1.7s linear infinite; }
+@keyframes loading-turn { to { transform: rotate(360deg); } }
+.error-icon { width: 42px; height: 42px; color: var(--error); stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; flex: 0 0 auto; }
+.failure-state { opacity: 0; visibility: hidden; }
+.connection-scene[data-step="1"] .application-window { border-color: #ef8c8586; }
+.connection-scene[data-step="1"] .waiting-state { opacity: 0; visibility: hidden; }
+.connection-scene[data-step="1"] .loading-indicator { animation: none; visibility: hidden; }
+.connection-scene[data-step="1"] .failure-state { opacity: 1; visibility: visible; }
+.scene-caption { position: absolute; left: 80px; bottom: 56px; font-family: var(--mono); font-size: 18px; color: var(--muted); letter-spacing: -.045em; }
+
+/* 02 — zależności biznesowe, nie mapa infrastruktury. */
+.scene-heading { position: absolute; top: 64px; left: 80px; right: 80px; font-size: 64px; line-height: 1.2; letter-spacing: -.055em; font-weight: 600; }
+.meeting-tile { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 380px; height: 188px; border: 1px solid #82958a66; border-radius: 13px; background: #1d2421; box-shadow: 0 18px 40px #0006; overflow: hidden; transition: top 550ms ease, transform 550ms ease; }
+.meeting-titlebar { position: relative; height: 38px; display: flex; align-items: center; padding: 0 15px; background: #2b322f; border-bottom: 1px solid #0007; }
+.meeting-titlebar .window-controls { gap: 6px; }
+.meeting-titlebar .window-controls i { width: 10px; height: 10px; }
+.meeting-titlebar img { position: absolute; left: 50%; transform: translateX(-50%); width: 20px; height: 20px; object-fit: contain; }
+.meeting-content { height: 148px; display: flex; align-items: center; justify-content: center; gap: 25px; }
+.reveal .meeting-tile p { font-size: 41px; font-weight: 550; letter-spacing: -.035em; }
+.calendar-icon { width: 62px; height: 62px; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.calendar-strike { stroke: var(--error); stroke-width: 3.5; }
+.business-scene:not([data-step="0"]) .meeting-tile { top: var(--meeting-top); transform: translate(-50%, -50%) scale(.68); }
+.business-dependencies { opacity: 0; visibility: hidden; transition: opacity var(--duration), visibility var(--duration); }
+.business-scene:not([data-step="0"]) .business-dependencies { opacity: 1; visibility: visible; }
+.shared-service { position: absolute; top: var(--service-top); left: 80px; right: 80px; display: flex; align-items: center; justify-content: center; gap: 17px; color: var(--error); }
+.reveal .shared-service p { font-family: var(--mono); font-size: 28px; font-weight: 450; letter-spacing: -.045em; }
+.shared-service .error-icon { width: 34px; height: 34px; }
+.dependency-lines { position: absolute; left: 80px; top: var(--connectors-top); width: 1280px; height: 110px; stroke: #64ad82; stroke-width: 1.5; }
+.dependency-lines circle { fill: var(--bg); stroke: var(--waiting); }
+.business-outcomes { position: absolute; top: var(--outcomes-top); left: 80px; right: 80px; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.reveal .business-outcomes h3 { font-size: 32px; line-height: 1.25; letter-spacing: -.04em; font-weight: 550; }
+.reveal .business-outcomes p { margin-top: 18px; font-family: var(--mono); font-size: 24px; color: var(--waiting); letter-spacing: -.04em; }
+.business-punchline { position: absolute; left: 80px; right: 80px; bottom: 63px; font-size: 51px; font-weight: 650; letter-spacing: -.045em; text-align: center; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity var(--duration), transform var(--duration), visibility var(--duration); }
+.business-scene[data-step="2"] .business-punchline { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* 03 — stałe pole dopowiedzeń; tytuł i autor nigdy się nie przemieszczają. */
+.title-block { position: absolute; left: 80px; right: 80px; top: 93px; }
+.reveal .title-block h1 { font-family: var(--mono); font-size: 112px; line-height: 1.2; letter-spacing: -.075em; font-weight: 650; }
+.title-block h1 span { color: var(--normal); }
+.reveal .lecture-subtitle { margin-top: 37px; font-size: 35px; line-height: 1.45; letter-spacing: -.025em; color: var(--muted); font-weight: 400; }
+.aside-slot { position: absolute; left: 84px; right: 80px; bottom: 165px; height: 66px; }
+.reveal .aside-slot p { position: absolute; inset: 0; padding-left: 24px; border-left: 2px solid #e4ba7280; font-family: var(--mono); font-size: 38px; line-height: 1.4; color: var(--waiting); letter-spacing: -.055em; font-weight: 400; }
+.reveal .aside-slot .fragment { transition-property: opacity; }
+.author { position: absolute; left: 84px; bottom: 59px; color: var(--muted); font-family: var(--mono); font-size: 21px; letter-spacing: -.04em; }
+
+/* 04 — brak powrotu: przycisk jest ilustracją, nie kontrolką. */
+.photo-layer { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 600ms ease, visibility 600ms; }
+.photo-layer img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.photo-layer::after { content: ''; position: absolute; inset: 0; background: #050c1040; }
+.photo-placeholder { display: none; position: absolute; z-index: 1; left: 80px; right: 80px; top: 35%; text-align: center; color: var(--muted); }
+.is-placeholder .photo-placeholder { display: block; }
+.reveal .photo-placeholder p:first-child { font-size: 24px; letter-spacing: .045em; }
+.reveal .photo-placeholder p + p { margin-top: 20px; font-size: 35px; letter-spacing: -.025em; color: var(--text); }
+.photo-credit { position: absolute; z-index: 2; right: 65px; bottom: 35px; color: #f0f2ed; text-shadow: 0 1px 5px #000; font-size: 19px; }
+.is-placeholder .photo-credit { display: none; }
+.undo-visual { position: absolute; top: 50%; left: 50%; width: 580px; height: 190px; transform: translate(-50%, -50%); display: flex; align-items: center; justify-content: center; gap: 40px; border: 1px solid #7adca570; border-radius: 16px; background: #1d2421; box-shadow: 0 24px 65px #0007, inset 0 1px 0 #ffffff0b; transition: opacity var(--duration), visibility var(--duration), transform var(--duration); }
+.undo-visual svg { width: 82px; height: 82px; stroke: var(--normal); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.reveal .undo-visual p { font-family: var(--mono); font-size: 73px; letter-spacing: -.075em; font-weight: 500; }
+.ariane-scene:not([data-step="0"]) .photo-layer { opacity: 1; visibility: visible; }
+.ariane-scene:not([data-step="0"]) .undo-visual { opacity: 0; visibility: hidden; transform: translate(-50%, -50%) scale(.96); }
+.ariane-caption { position: absolute; left: 80px; right: 80px; bottom: var(--photo-caption-bottom); opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity var(--duration), transform var(--duration), visibility var(--duration); }
+.reveal .ariane-caption h2 { font-size: 83px; line-height: 1.15; letter-spacing: -.055em; font-weight: 650; }
+.reveal .ariane-caption p { margin-top: 17px; font-size: 42px; letter-spacing: -.035em; }
+.ariane-scene[data-step="2"] .ariane-caption { opacity: 1; visibility: visible; transform: translateY(0); }
+
+/* Zachowane dwa formaty projektu. Zmiana proporcji nie zmienia stanu sceny. */
+.format-classic {
+  --slide-height: 1080px;
+  --scene-height: 1080px;
+  --meeting-top: 285px;
+  --service-top: 420px;
+  --connectors-top: 490px;
+  --outcomes-top: 625px;
+  --photo-caption-bottom: 145px;
+}
+.format-classic .application-window { height: 464px; }
+.format-classic .application-body { height: 400px; }
+.format-classic .service-icon { top: 48px; width: 104px; height: 104px; }
+.format-classic .status-state { top: 185px; bottom: 35px; }
+.format-classic .scene-caption { bottom: 72px; }
+.format-classic .scene-heading { top: 90px; }
+.format-classic .business-punchline { bottom: 108px; }
+.format-classic .title-block { top: 150px; }
+.format-classic .title-block h1 { font-size: 124px; }
+.format-classic .lecture-subtitle { margin-top: 47px; font-size: 38px; }
+.format-classic .aside-slot { bottom: 225px; }
+.format-classic .author { bottom: 80px; }
+.format-classic .photo-placeholder { top: 37%; }
+.app-error { position: fixed; z-index: 100; bottom: 5%; left: 5%; right: 5%; padding: 24px; background: var(--surface); border-left: 4px solid var(--error); color: var(--text); font-size: 25px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Końcowe stany, bez wymienianych dopowiedzeń i bez nakładania tekstów.
+   Działa dla ?print-pdf, a także dla zwykłego polecenia drukowania. */
+@media print {
+  @page wide { size: 1440px 810px; margin: 0; }
+  @page classic { size: 1440px 1080px; margin: 0; }
+  html, body { overflow: visible; }
+  #presentation { position: static; height: auto; }
+  .reveal .slides > section { height: var(--slide-height) !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .reveal .state-marker, .reveal .aside-slot, .waiting-state, .undo-visual { display: none !important; }
+  .reveal .failure-state, .reveal .business-dependencies, .reveal .business-punchline, .reveal .photo-layer, .reveal .ariane-caption { opacity: 1 !important; visibility: visible !important; }
+  .reveal .application-window { border-color: #ef8c8586; }
+  .reveal .meeting-tile { top: var(--meeting-top); transform: translate(-50%, -50%) scale(.68); }
+  .reveal .business-punchline, .reveal .ariane-caption { transform: none !important; }
+  .reveal .slide-background { background: var(--bg) !important; }
+  .reveal section { background-color: var(--bg) !important; color: var(--text) !important; }
+  .print-direct .reveal .backgrounds { display: none !important; }
+  .print-direct .reveal .slides { position: static !important; width: 1440px !important; height: auto !important; margin: 0 !important; padding: 0 !important; transform: none !important; zoom: 1 !important; }
+  .print-direct .reveal .slides > section { display: block !important; position: relative !important; top: 0 !important; left: 0 !important; width: 1440px !important; margin: 0 !important; padding: 0 !important; opacity: 1 !important; visibility: visible !important; transform: none !important; break-after: page; page: wide; }
+  .print-direct.format-classic .reveal .slides > section { page: classic; }
+  .print-direct .reveal .slides > section:last-child { break-after: auto; }
+}
+
+/* Jednolite obramowanie pokazu, również podczas przejść i pełnego ekranu. */
+html, body, #presentation, .reveal-viewport, .reveal .backgrounds,
+.reveal .slide-background { background-color: #080e0b !important; }
+#presentation:fullscreen, #presentation:-webkit-full-screen { background-color: #080e0b !important; }
+::backdrop { background: #080e0b; }
+
+/* Ilustracja otwierająca Ariane; lewa strona pozostaje na datę lotu. */
+.ariane-illustration::after { display:none; }
+.ariane-illustration img { position:absolute; top:3%; right:100px; width:430px; height:88%; object-fit:contain; object-position:center; }
+.format-classic .ariane-illustration img { top:7%; height:78%; width:460px; }

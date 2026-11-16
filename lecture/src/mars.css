@@ -1,0 +1,108 @@
+/* Wyłącznie rozwinięcie istniejącej planszy Marsa i nowe sceny. */
+.conditions-scene:is([data-step="6"],[data-step="7"]) .conditions-summary { opacity: 0; visibility: hidden; }
+.conditions-scene:is([data-step="6"],[data-step="7"]) .mars-teaser { opacity: 1; visibility: visible; }
+.reveal .mars-teaser .mco-label { position: absolute; top: 90px; left: 80px; color: var(--normal); font: 30px var(--mono); letter-spacing: -.055em; }
+.mars-teaser .orbiter { position: absolute; left: 550px; top: 175px; width: 170px; height: 110px; }
+.conditions-scene.present[data-motion-step="5"] .orbiter { animation: mco-approach 900ms ease-out both; }
+@keyframes mco-approach { from { transform: translate(-100px,-25px); } to { transform: translate(0,0); } }
+.reveal .mars-teaser .mco-date { left: 80px; top: auto; bottom: 90px; width: auto; transform: none; font-size: 32px; opacity: 0; visibility: hidden; }
+.mco-contact { position: absolute; left: 80px; bottom: 165px; display: flex; gap: 20px; align-items: center; font-size: 32px; }
+.contact-symbol { color: var(--normal); transition: color 450ms, opacity 450ms; }
+.contact-lost { opacity: 0; visibility: hidden; color: var(--waiting); }
+.conditions-scene:is([data-step="6"],[data-step="7"]) .mco-date { opacity: 1; visibility: visible; }
+.conditions-scene[data-step="7"] .contact-symbol { color: var(--muted); opacity: .25; }
+.conditions-scene[data-step="7"] .contact-lost { opacity: 1; visibility: visible; }
+.reveal .mars-part { font-family: var(--mono); background-image: linear-gradient(#080e0bc4,#080e0bc4),url('../assets/binary-pattern.svg'); }
+.reveal .mars-heading { position: absolute; top: 65px; left: 80px; right: 80px; font-size: 51px; letter-spacing: -.055em; line-height: 1.25; }
+.reveal .mars-punch { position: absolute; bottom: 65px; left: 80px; right: 80px; text-align: center; font-size: 44px; letter-spacing: -.055em; }
+.reveal .mars-caption { position: absolute; left: 80px; bottom: 45px; color: var(--muted); font-size: 22px; }
+.mars-part:not(.present) * { animation: none !important; transition: none !important; }
+.reveal .temperature-scene { background-image: none; }
+.temperature-plain,.temperature-celsius { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 210px; font-weight: 550; letter-spacing: -.07em; }
+.temperature-celsius,.temperature-comparison,.temperature-punch { opacity: 0; visibility: hidden; }
+.temperature-scene:not([data-step="0"]) .temperature-plain { opacity: 0; visibility: hidden; }
+.temperature-scene[data-step="1"] .temperature-celsius { opacity: 1; visibility: visible; }
+.temperature-comparison { position: absolute; top: 260px; left: 100px; right: 100px; }
+.reveal .temperature-comparison p { font-size: 70px; letter-spacing: -.06em; line-height: 1.8; }
+.temperature-comparison span { color: var(--waiting); }
+.temperature-scene:is([data-step="2"],[data-step="3"]) .temperature-comparison,.temperature-scene[data-step="3"] .temperature-punch { opacity: 1; visibility: visible; }
+.unit-panels { position: absolute; left: 80px; right: 80px; top: 230px; display: grid; grid-template-columns: 1fr 1fr; gap: 120px; }
+.unit-panels article { height: 300px; border: 1px solid #7adca570; border-radius: 12px; padding: 30px; background: #152019; }
+.reveal .unit-panels h3 { font-size: 31px; letter-spacing: -.055em; }
+.reveal .unit-explanation { margin-top: 15px; color: var(--muted); font-size: 23px; }
+.reveal .sent-value,.reveal .received-value { margin-top: 35px; font-size: 47px; letter-spacing: -.055em; }
+.sent-value,.received-value,.received-ok,.unit-correction { opacity: 0; visibility: hidden; }
+.units-transfer-scene:not([data-step="0"]) .sent-value { opacity: 1; visibility: visible; }
+.units-transfer-scene:is([data-step="2"],[data-step="3"]) .received-value,.units-transfer-scene:is([data-step="2"],[data-step="3"]) .received-ok { opacity: 1; visibility: visible; }
+.reveal .received-ok { color: var(--normal); font-size: 26px; margin-top: 18px; }
+.data-package { position: absolute; left: 570px; top: 410px; padding: 12px 20px; background: var(--normal); color: var(--bg); border-radius: 7px; font-size: 32px; opacity: 0; visibility: hidden; }
+.units-transfer-scene.present[data-motion-step="2"] .data-package { animation: mco-package 650ms both; }
+@keyframes mco-package { 0% { opacity: 1; visibility: visible; transform: translateX(0); } 85% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; transform: translateX(220px); } }
+.units-transfer-scene[data-step="3"] .receiver-panel { border-color: var(--waiting); }
+.reveal .unit-correction { position: absolute; top: 600px; left: 80px; right: 80px; text-align: center; font-size: 39px; color: var(--waiting); letter-spacing: -.055em; }
+.units-transfer-scene[data-step="3"] .unit-correction { opacity: 1; visibility: visible; }
+.success-checks { position: absolute; top: 220px; left: 80px; }
+.reveal .success-checks p { font-size: 30px; line-height: 1.9; color: var(--normal); opacity: 0; visibility: hidden; }
+.trajectory-scene:not([data-step="0"]) .check-one,.trajectory-scene:is([data-step="2"],[data-step="3"],[data-step="4"],[data-step="5"]) .check-two,.trajectory-scene:is([data-step="3"],[data-step="4"],[data-step="5"]) .check-three { opacity: 1; visibility: visible; }
+.trajectory-result { position: absolute; top: 420px; left: 80px; right: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; opacity: 0; visibility: hidden; }
+.reveal .trajectory-result > p { font-size: 43px; line-height: 1.3; letter-spacing: -.055em; color: var(--waiting); }
+.trajectory-result figure { position: absolute; right: 0; top: -230px; width: 580px; }
+.trajectory-result svg { width: 100%; height: 340px; }
+.orbit-labels { display: flex; justify-content: space-around; font-size: 24px; }
+.orbit-labels span:first-child { color: var(--normal); }
+.orbit-labels span:last-child { color: var(--waiting); }
+.trajectory-result figcaption { margin-top: 20px; text-align: center; color: var(--muted); font-size: 20px; }
+.precision-punch { opacity: 0; visibility: hidden; }
+.trajectory-scene:is([data-step="4"],[data-step="5"]) .trajectory-result,.trajectory-scene[data-step="5"] .precision-punch { opacity: 1; visibility: visible; }
+.reveal .large-ok { position: absolute; top: 190px; left: 80px; right: 80px; text-align: center; font-size: 130px; color: var(--normal); }
+.meaning-pairs { position: absolute; top: 410px; left: 80px; right: 80px; text-align: center; }
+.reveal .meaning-pairs p { font-size: 35px; line-height: 1.8; letter-spacing: -.055em; opacity: 0; visibility: hidden; }
+.meaning-scene:not([data-step="0"]) .pair-one,.meaning-scene:is([data-step="2"],[data-step="3"]) .pair-two,.meaning-scene[data-step="3"] .pair-three { opacity: 1; visibility: visible; }
+.meaning-scene[data-step="4"] .meaning-pairs { opacity: 0; visibility: hidden; }
+.reveal .meaning-question { position: absolute; top: 425px; left: 80px; right: 80px; text-align: center; font-size: 54px; line-height: 1.4; letter-spacing: -.055em; opacity: 0; visibility: hidden; }
+.meaning-scene[data-step="4"] .meaning-question { opacity: 1; visibility: visible; }
+.reveal .knight-question { position: absolute; top: 260px; left: 80px; right: 80px; font-size: 42px; line-height: 1.5; letter-spacing: -.055em; }
+.reveal .knight-loss { position: absolute; top: 465px; left: 80px; right: 80px; font-size: 45px; line-height: 1.5; color: var(--waiting); letter-spacing: -.055em; opacity: 0; visibility: hidden; }
+.knight-scene[data-step="1"] .knight-loss { opacity: 1; visibility: visible; }
+.knight-scene[data-step="2"] .knight-question { opacity: 0; visibility: hidden; }
+.knight-counter { position: fixed; z-index: 30; left: 8%; right: 8%; top: 37%; text-align: center; font-family: var(--mono); color: var(--error); }
+.counter-amount { font-size: clamp(25px,6vw,110px); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -.06em; }
+.counter-time { margin-top: 25px; font-size: clamp(22px,3vw,55px); color: var(--waiting); font-variant-numeric: tabular-nums; }
+.counter-caption { margin-top: 40px; color: var(--muted); font-size: clamp(12px,1.6vw,25px); line-height: 1.5; }
+.knight-counter.is-compact { left: auto; right: 3%; top: 3%; width: 430px; max-width: 40vw; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.knight-counter.is-compact .counter-amount { font-size: clamp(18px,2vw,36px); }
+.knight-counter.is-compact .counter-time { font-size: 23px; margin-top: 8px; }
+.knight-counter.is-compact .counter-caption { font-size: 13px; margin-top: 10px; }
+.counter-print { display: none; }
+/* Tylko krótkie odsłonięcia, bez animacji cyfr. */
+.mars-part p,.mars-part .temperature-comparison,.mars-part .trajectory-result,.mars-teaser .mco-date,.contact-lost { transition: opacity 400ms, visibility 400ms; }
+.format-classic .mars-heading { top: 90px; }
+.format-classic .temperature-comparison { top: 380px; }
+.format-classic .unit-panels { top: 330px; }
+.format-classic .data-package { top: 510px; }
+.format-classic .unit-correction { top: 780px; }
+.format-classic .success-checks { top: 310px; }
+.format-classic .trajectory-result { top: 570px; }
+.format-classic .large-ok { top: 290px; }
+.format-classic .meaning-pairs { top: 550px; }
+.format-classic .meaning-question { top: 560px; }
+.format-classic .knight-question { top: 350px; }
+.format-classic .knight-loss { top: 620px; }
+@media (prefers-reduced-motion: reduce) { .mars-part *, .conditions-scene .orbiter { animation: none !important; transition: none !important; } }
+@media print {
+  .conditions-scene .mco-date,.conditions-scene .contact-lost { opacity: 1 !important; visibility: visible !important; }
+  .conditions-scene .contact-symbol { opacity: .25 !important; color: var(--muted) !important; }
+  .temperature-plain,.temperature-celsius,.meaning-pairs,.knight-question,.data-package { display: none !important; }
+  .temperature-comparison,.temperature-punch,.sent-value,.received-value,.received-ok,.unit-correction,.success-checks p,.trajectory-result,.precision-punch,.meaning-question,.knight-loss { opacity: 1 !important; visibility: visible !important; }
+  .receiver-panel { border-color: var(--waiting) !important; }
+  #knight-counter { display: none !important; }
+  .knight-scene::after { content: '460 mln USD / 45 min'; position: absolute; top: 290px; left: 80px; right: 80px; font: 60px var(--mono); color: var(--error); }
+}
+.units-transfer-scene.present[data-motion-step="2"] .received-value,.units-transfer-scene.present[data-motion-step="2"] .received-ok { animation: mco-receive 300ms 650ms both; }
+@keyframes mco-receive { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+@media (prefers-reduced-motion: reduce) { .units-transfer-scene .received-value,.units-transfer-scene .received-ok { animation: none !important; } }
+.knight-counter { transition: top 450ms ease; }
+.counter-amount,.counter-time { transition: font-size 450ms ease; }
+@media print {
+  [data-knight="part"]::after { content: '460 mln USD / 45 min'; position: absolute; top: 25px; right: 40px; font: 24px var(--mono); color: var(--error); }
+}
