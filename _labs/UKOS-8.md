@@ -64,4 +64,9 @@ systemctl status apache2
 
 `systemctl` jest poleceniem, które pozwoli nam na podgląd statusu usług systemowych oraz zarządzanie nimi. 
 
-Może się zdarzyć, że usługa będzie zatrzymana, opisana jako *Inactive* lub *Stopped*
+Może się zdarzyć, że usługa będzie zatrzymana, opisana jako *Inactive* lub *Stopped*. W takim wypadku należy ją uruchomić:
+
+```bash
+sudo systemctl start apache2
+```
+
