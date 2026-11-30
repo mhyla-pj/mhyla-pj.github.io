@@ -29,7 +29,7 @@ Słowo *stack*, czyli stos, oznacza tutaj zestaw technologii, które wspólnie z
 
 LAMP możemy zatem opisać jako dość prostą architekturę aplikacji webowej z podziałem odpowiedzialności, ponieważ każdy z jego komponentów będzie miał swój "odcinek", za który odpowiada. Przeglądarka stanowi część kliencką: prezentuje interfejs i wysyła żądania. Apache zapewnia ich obsługę po stronie serwera. PHP realizuje reguły działania aplikacji, a MySQL przechowuje jej dane. Linux zapewnia środowisko, w którym te elementy pracują i się ze sobą dogadują.
 
-    Po otwarciu strony produktu przeglądarka wysyła żądanie do Apache. Serwer uruchamia odpowiedni kod PHP, który odczytuje z MySQL nazwę produktu, jego cenę i dostępność. Następnie PHP przygotowuje dokument HTML, a Apache przesyła go do przeglądarki. Przy składaniu zamówienia kod aplikacji może dodatkowo sprawdzić poprawność danych i zapisać zamówienie w bazie. Nie każde żądanie wymaga jednak wykonania PHP i połączenia z MySQL — np. gotowy obraz Apache może udostępnić bezpośrednio.
+>Po otwarciu strony produktu przeglądarka wysyła żądanie do Apache. Serwer uruchamia odpowiedni kod PHP, który odczytuje z MySQL nazwę produktu, jego cenę i dostępność. Następnie PHP przygotowuje dokument HTML, a Apache przesyła go do przeglądarki. Przy składaniu zamówienia kod aplikacji może dodatkowo sprawdzić poprawność danych i zapisać zamówienie w bazie. Nie każde żądanie wymaga jednak wykonania PHP i połączenia z MySQL — np. gotowy obraz Apache może udostępnić bezpośrednio.
 
 Wspomniany podział rozwiązuje kilka podstawowych problemów związanych z tworzeniem aplikacji internetowych. 
 - Oddziela dane od kodu i wyglądu strony, dzięki czemu zmiana ceny produktu nie wymaga ręcznej edycji dokumentu HTML. 
@@ -69,4 +69,46 @@ Może się zdarzyć, że usługa będzie zatrzymana, opisana jako *Inactive* lub
 ```bash
 sudo systemctl start apache2
 ```
+
+Kiedy mamy już uruchomionego Apache możemy przetestować jego działanie - w tym celu należy odwiedzić w przeglądarce naszej maszyny wirtualnej adres `http://localhost/`
+
+Powinna się naszym oczom ukazać strona powitalna Apache. Nazwa `localhost` oznacza urządzenie, na ktorym działa przeglądarka - nasza strona nie jest jeszcze udostępniona na świat, dostępna jest jedynie z naszej maszyny. 
+Prefiks `http://` oznacza wybrany protokół komunikacji sieciowej. Przy takim protokole przeglądarka domyślnie łączy się z portem 80. I to na tym porcie wystawiony jest serwer Apache, który oczekuje na nasze Requesty. 
+
+### Tworzenie własnej witryny
+
+Domyślnie Apache udostępnia pliki z katalogu `/var/www/html`. Sprawdźmy jego zawartość:
+
+```bash
+ls -la /var/www/html
+```
+
+Powinniśmy tam znaleźć plik `index.html`, który zawiera stronę powitalną Apache. Nazwa ta jest jedną z nazw rozpoznawanych jako strona domyślna katalogu - dzięki temu nie trzeba jej dopisywać do adresu w przeglądarce. 
+
+Przygotujemy teraz nasz własny plik:
+
+```bash
+sudo nano /var/www/html/lab.html
+```
+
+Uruchomienie tego jako `sudo` jest w tym wypadku konieczne, ponieważ zapisujemy plik w katalogu systemowym
+
+```html
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <title>Laboratorium LAMP</title>
+</head>
+<body>
+    <h1>Mój pierwszy serwer WWW</h1>
+    <p>Ta strona jest udostępniana przez Apache na Ubuntu (albo lUbuntu, zależy).</p>
+    <p>A UKOS to najlepszy przedmiot~</p>
+</body>
+</html>
+```
+
+Tę treść umieść w tym nowoutworzonym pliku. Po zapisaniu możemy odwiedzić naszą stronę pod adresem `http://localhost/lab.html`. Gdy zmienimy treść w jednym z akapitów i zapiszemy plik ta zmiana zostanie natychmiast odbita na stronie - wystarczy ją odświeżyć.
+
+
 
