@@ -378,3 +378,4 @@ sudo tail -n 30 /var/log/apache2/error.log
 Porównaj też nazwę bazy, użytkownika i hasło w skrypcie z wartościami użytymi podczas konfiguracji MySQL.
 
 TO WSZYSTKO!
+
