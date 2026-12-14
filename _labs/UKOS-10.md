@@ -34,7 +34,7 @@ Zapiszcie nazwę karty, przy której jest ten adres, np. `eth0`. **Wyłączcie U
 
 ### Dokładamy drugą kartę sieciową
 
-W VirtualBoxie wybieramy naszą maszynę, następnie **Ustawienia → Sieć**. Kartę 1 zostawiamy w spokoju. W zakładce **Karta 2** zaznaczamy **Włącz kartę sieciową** i sprawdzamy, czy zaznaczone jest też **Kabel podłączony**. Jeśli widać tylko część opcji należy przełączyć widok ustawień na zaawansowany.
+W VirtualBoxie wybieramy naszą maszynę, następnie **Ustawienia → Sieć**. Kartę 1 zostawiamy w spokoju. W zakładce **Karta 2** zaznaczamy **Włącz kartę sieciową** i sprawdzamy, czy zaznaczone jest też **Virtual Cable Conected**. Jeśli widać tylko część opcji należy przełączyć widok ustawień na zaawansowany.
 
 Od tego momentu musimy trzymać kciuki, że trafiłem z konfiguracją sieciową na uczelni.
 
