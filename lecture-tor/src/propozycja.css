@@ -1,0 +1,50 @@
+.scene .trace, .scene .outline {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 5;
+}
+.scene .muted, .scene .guide { stroke: #567393; }
+.scene .guide { stroke-dasharray: 9 10; }
+.scene .amber-trace, .scene .outline { stroke: var(--gold); }
+.node, .table, .transfer {
+  fill: #112e4c;
+  stroke: var(--blue);
+  stroke-width: 3;
+}
+.scene .source { font: 520 23px var(--mono); }
+.message, .gold-fill { fill: var(--gold); }
+.scene :is(.query,.lead,.intro,.quiz,.inner,.shell,.transfer,.transfers text) {
+  transition: opacity .25s ease, transform var(--flow), fill .3s ease;
+}
+.scene .growing {
+  clip-path: inset(-34px 112% -34px -34px) fill-box;
+  transition: clip-path .4s ease-in-out;
+}
+.scene .reverse { clip-path: inset(-34px -34px -34px 112%) fill-box; }
+.scene .visible .growing { clip-path: inset(-34px) fill-box; }
+.study-1 .returning { transition: transform var(--flow); transform: translateX(100px); }
+.study-1:has(.lookup.visible) .returning { transform: none; }
+.study-1:has(.lookup.visible) .query,
+.study-1:has(.picked.visible) .lead,
+.study-2:has(.tunnel.visible) .intro,
+.study-2:not(:has(.tunnel.current-fragment)) .quiz,
+.study-2:has(.tunnel.visible) .inner,
+.study-2:has(.at-gateway.visible) .shell,
+.study-3:has(.key.visible) .intro,
+.study-4:has(.attributed.visible) .transfers text { opacity: 0; }
+.study-2:has(.tunnel.visible) .inner { transform: translateX(293px); }
+.study-2:has(.at-gateway.visible) .scene .inner { opacity: 1; transform: translateX(120px); }
+.study-2:has(.at-server.visible) .scene .inner { opacity: 0; transform: none; }
+.study-2 .traveller { transition: transform .42s ease-in-out; }
+.study-2:has(.at-provider.visible) .traveller { transform: translateX(358px); }
+.study-2:has(.at-gateway.visible) .traveller { transform: translateX(752px); }
+.study-2:has(.at-server.visible) .traveller { transform: translateX(1266px); }
+.reveal .slides .scene .key:not(.current-fragment) :is(.summary,.extension),
+.reveal .slides .scene :is(.at-provider,.at-gateway):not(.current-fragment) {
+  opacity: 0;
+  visibility: hidden;
+}
+.scene .key .summary { transition: opacity .2s ease; }
+.study-3 .key .extension { transition-duration: .25s; }
+.study-3 .key:not(.key-0) .growing:not(.extension) { transition-duration: .22s; transition-delay: .25s; }
+.study-4:has(.attributed.visible) .linked { fill: var(--gold); stroke: var(--gold); }

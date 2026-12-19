@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPN i Tor · Kto wysłał wiadomość nr 417?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/propozycja.css">
+  <script defer src="vendor/reveal/reveal.js"></script>
+  <script defer src="vendor/reveal/notes.js"></script>
+  <script defer src="src/diagrams.js"></script>
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <marker id="bluehead" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0 0 20 10 0 20 4 10Z" fill="#83caff"/>
+      </marker>
+      <marker id="goldhead" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0 0 20 10 0 20 4 10Z" fill="#ffbf65"/>
+      </marker>
+      <pattern id="cipher" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <rect width="14" height="14" fill="#153555"/>
+        <path d="M0 0V14" stroke="#285176" stroke-width="7"/>
+      </pattern>
+    </defs>
+  </svg>
+  <main class="reveal">
+    <div class="slides">
+      <section class="cover">
+        <header><span>VPN i Tor</span></header>
+        <h1>Kto wysłał wiadomość nr <em>417</em>?</h1>
+        <code class="entry">12:04:08 UTC   <mark>203.0.113.20</mark>   POST /wiadomosci   201</code>
+        <div class="landscape"></div>
+        <p class="caption">Sprawa 001, dane fikcyjne</p>
+        <aside class="notes">
+          <div data-cue="0"><strong>01/22 · 00–03 min · Wejście</strong>
+            <p><strong>00–01 · Wskaż kolejno czas, adres, POST i 201. Zostaw na tablicy miejsce na dwie hipotezy.</strong></p>
+            <p>Dzień dobry. Dzisiaj jesteście zespołem, który ma podpisać opinię w sprawie jednego wpisu na forum. Wiadomość ma numer 417. Administrator przesyła nam dokładnie tyle, ile widzicie na ekranie. Po dwóch godzinach wrócimy do tego samego wiersza. Będziemy musieli odpowiedzieć na pytanie, kto wysłał wiadomość. Wolno nam napisać, że czegoś nie wiemy, ale wtedy trzeba będzie dokładnie określić, gdzie kończy się nasza wiedza.</p>
+            <p>Przeczytajmy zapis na głos. Dwunasta cztery i osiem sekund według zegara aplikacji, w czasie UTC. Dalej adres, który aplikacja zapisała jako źródło żądania. Metoda POST, ścieżka ukośnik wiadomości. Kod odpowiedzi 201 oznacza, że serwer zgłasza utworzenie zasobu. Czy widzicie gdzieś w tym wierszu numer 417? Właśnie. Na razie to administrator mówi nam, której wiadomości dotyczy wpis.</p>
+            <p><strong>01–03 · Daj 20 sekund na indywidualną odpowiedź. Zbierz dwie propozycje, zapisz je dosłownie i zachowaj do slajdu 22.</strong></p>
+            <p>Możecie poprosić administratora o jedną dodatkową informację. Co wybieracie? I ważniejsze pytanie, co spodziewacie się dzięki niej ustalić?</p>
+            <p>Jeśli ustalimy, do kogo należy ten adres, czy będziemy mogli już wpisać nazwisko do opinii? A jeśli dostaniemy poprzedni i następny wiersz dziennika, po czym poznamy, że dotyczą tej samej osoby?</p>
+            <p>Zachowajmy obie odpowiedzi. Wszystkie dane w sprawie 001 są fikcyjne. W trakcie wykładu będziemy też zaglądać do rzeczywistych akt. Za każdym razem wyraźnie zaznaczę, kiedy zmieniamy sprawę. Zaczniemy od znacznie prostszego wpisu.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="perspectives">
+        <header><span>HTTPS <i>/</i> wpis na forum</span><small>02 <i>/</i> 22</small></header>
+        <h2>Anonimowy dla kogo?</h2>
+        <div class="scene"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>02/22 · 03–07 min · Wejście</strong>
+            <p><strong>Wskaż dymek, potem oko po lewej. To osobny wpis.</strong></p>
+            <p>Ktoś zapytał na forum, kiedy są zajęcia. Czytelnik widzi podpis „kormoran”. Załóżmy, że wczoraj przeczytał pięć innych wypowiedzi z takim podpisem. Podnieście rękę, jeśli uważacie, że autor pozostaje anonimowy dla czytelnika. Teraz ręka do góry, jeśli czytelnik potrafi rozpoznać kolejny wpis tej samej postaci.</p>
+            <p>Da się uzasadnić obie odpowiedzi. Mogę zbudować sobie obraz czyichś zainteresowań, pamiętać, z kim dyskutuje, i nadal nie znać jego nazwiska. Tę powtarzalność daje pseudonim. Jeśli forum pozwala każdemu wpisać dowolny podpis, mogę też pomylić dwie osoby. Co zmieni się, jeśli spojrzymy na ten wpis od strony aplikacji?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>02/22 · 03–07 min · Klik 1/2</strong>
+            <p><strong>Wskaż K17. Zapytaj o różnicę między podpisem a identyfikatorem.</strong></p>
+            <p>Serwis rozpoznaje konto K17. Załóżmy, że nazwa widoczna przy wpisie może się zmieniać, a wewnętrzny numer konta jest stały. Kormoran może jutro zmienić nazwę na „mewa”. Po czym administrator połączy oba wpisy? Po numerze konta, jeśli zachował przypisanie obu publikacji.</p>
+            <p>Odwróćmy przykład. Dwie osoby korzystają ze wspólnego konta koła naukowego. Mamy jeden numer, a autorów może być kilku. Numer konta rozwiązał problem zmiany podpisu. Pytanie o osobę przy klawiaturze pozostaje otwarte. I jeszcze jedno. Ten zapis dotyczy pytania o zajęcia. Co łączy je z numerem 417? Na tym etapie niczego takiego nie pokazaliśmy.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>02/22 · 03–07 min · Klik 2/2</strong>
+            <p><strong>Przenieś wskaźnik na dolną linię. Daj sali chwilę na odczytanie dwóch pól.</strong></p>
+            <p>Operator widzi połączenie o 10:21 UTC do adresu kończącego się ósemką. Przyjmujemy zwykłe, poprawnie zestawione HTTPS bez VPN. Czy operator może odczytać z przesyłanej treści pytanie o zajęcia? Tu działa szyfrowanie między przeglądarką a serwisem. Jeśli post stanie się publiczny, operator jako czytelnik może wejść na forum i go przeczytać. Zmieniła się rola, w której zdobył informację.</p>
+            <p>Rozdzieliliśmy trzy pytania. Kto może przeczytać treść w drodze? Kto może połączyć dwa zdarzenia? Kto potrafi przypisać je człowiekowi? Kiedy słyszycie „ta usługa zapewnia anonimowość”, dopowiedzcie zawsze „wobec kogo i na podstawie jakich obserwacji?”. Zaraz zajrzymy do środka pojedynczego żądania.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="headers">
+        <header><span>HTTPS <i>/</i> TCP i IP</span><small>03 <i>/</i> 22</small></header>
+        <h2>Jak żądanie trafia do sieci?</h2>
+        <div class="scene"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>03/22 · 07–10 min · Wejście</strong>
+            <p><strong>Wskaż żądanie po prawej. Od tej chwili porównuj możliwe trasy tej samej operacji.</strong></p>
+            <p>Klikam „Opublikuj”. W przeglądarce powstaje żądanie HTTP. POST to metoda, a ukośnik wiadomości to ścieżka w serwisie. Oprócz tego mamy nagłówki, być może cookie, i treść wiadomości. Wybrałem tu HTTPS z TCP. Istnieją też inne warianty, chociażby HTTP/3. Na ekranie powiększamy wybrane pola. Jedno żądanie może w praktyce zająć wiele pakietów.</p>
+            <p>Gdybyście patrzyli na łącze, czy spodziewalibyście się zobaczyć właśnie ten napis?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a> · <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">TLS 1.3, RFC 8446</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>03/22 · 07–10 min · Klik 1/3</strong>
+            <p><strong>Przesuń wskaźnik od napisu TLS do zakreskowanego pola.</strong></p>
+            <p>Przeglądarka uzgodniła z serwisem klucze i sprawdziła jego certyfikat. TLS chroni przesyłane dane przed odczytem i niezauważoną zmianą po drodze. Z punktu widzenia kogoś na łączu zniknęła nawet ścieżka. Długość przesyłanych danych i chwile transmisji wciąż można obserwować. Co teraz pozwoli systemowi dostarczyć ten strumień do odpowiedniej aplikacji?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a> · <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">TLS 1.3, RFC 8446</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>03/22 · 07–10 min · Klik 2/3</strong>
+            <p><strong>Pokaż oba porty. Poproś o odwrócenie ich kolejności dla odpowiedzi.</strong></p>
+            <p>TCP daje aplikacji uporządkowany strumień bajtów. Dla tego połączenia system klienta wybrał port 51824, a serwer słucha na 443. Jeżeli odpowiedź popłynie tym samym połączeniem, jaki będzie port docelowy po stronie klienta? Tak, 51824. W drodze powrotnej role źródła i celu zamienią się miejscami.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a> · <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">TLS 1.3, RFC 8446</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>03/22 · 07–10 min · Klik 3/3</strong>
+            <p><strong>Obrysuj dolną klamrę. Wskaż adres i zapytaj, czego brakuje na uproszczonym rysunku.</strong></p>
+            <p>Na zewnątrz mamy IP. Pokazuję tylko cel, 192.0.2.80. W nagłówku jest także adres źródłowy. Razem z portami i nazwą protokołu mamy pięć informacji opisujących przepływ w danym miejscu i czasie. Port 443 podpowiada nam typową usługę, ale sam numer nie gwarantuje działania TLS.</p>
+            <p>Zachowajcie w pamięci 51824. Teraz wprowadzimy drugiego abonenta. Co się stanie, jeśli jego komputer wybierze dokładnie taki sam numer?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a> · <a href="https://www.rfc-editor.org/rfc/rfc8446.html" target="_blank" rel="noopener">TLS 1.3, RFC 8446</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="nat">
+        <header><span>NAT <i>/</i> CGNAT</span><small>04 <i>/</i> 22</small></header>
+        <h2>Ilu abonentów korzysta z jednego IP?</h2>
+        <div class="scene"></div>
+        <div class="missing"><code>12:01:00 UTC   198.51.100.10<mark class="fragment" data-fragment-index="1">:51824</mark>   TCP</code><p>Którego pola brakuje?</p></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>04/22 · 10–13 min · Wejście</strong>
+            <p><strong>Prześledź tor od telefonu i laptopa do routera A, następnie od obu routerów do CGNAT.</strong></p>
+            <p>Zacznijmy w mieszkaniu A. Telefon i laptop mają własne adresy w sieci lokalnej. Domowy router może tłumaczyć adresy i porty, gdy przekazuje ruch dalej. Taki mechanizm często nazywamy w skrócie NAT. Tam, gdzie istotne są też porty, precyzyjniejszy termin to NAPT.</p>
+            <p>Spójrzcie na mieszkanie B. U drugiego abonenta dzieje się coś podobnego. Dalej obie drogi zbiegają się u operatora. To kolejne miejsce translacji, tym razem w skali wielu abonentów. Stąd nazwa Carrier-Grade NAT, w skrócie CGNAT. Obie przeglądarki łączą się równocześnie z tym samym serwisem.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>04/22 · 10–13 min · Klik 1/2</strong>
+            <p><strong>Wskaż wspólny adres na obu trasach i wiersz u góry. Zrób głosowanie A, B lub za mało danych.</strong></p>
+            <p>Serwer widzi 198.51.100.10 po obu stronach rysunku. Znalazłem ten adres w logu o 12:01. Gdyby to był cały zachowany zapis, czy potrafilibyście wybrać abonenta? Sam adres pasuje do obu. Załóżmy nawet, że operator potrafi nam powiedzieć, którym abonentom udostępniał ten adres w tej sekundzie. Nadal są dwie możliwości.</p>
+            <p>Które pole z poprzedniego slajdu rozdziela równoczesne połączenia do tego samego celu? Uważajcie, obaj klienci rozmawiają z portem 443.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>04/22 · 10–13 min · Klik 2/2</strong>
+            <p><strong>Prowadź palec od portu w logu przez górną linię do routera A.</strong></p>
+            <p>Po stronie publicznej widzimy 51824 i 53110. Pierwsze połączenie zachowało w naszym przykładzie numer z poprzedniego rysunku. Translator może też nadać inny numer. Właśnie dlatego w analizie musimy powiedzieć, po której stronie urządzenia odczytano port.</p>
+            <p>Jeśli operator ma odpowiedni zapis mapowania, możemy porównać adres, port publiczny, TCP i czas ze strefą. W zależności od sposobu translacji potrzebne będą też dane celu. Tutaj odtworzyliśmy drogę do łącza A. Sprawdźmy tę odpowiedź w drugą stronę, dokładnie tak, jak musi to zrobić urządzenie, kiedy wracają dane.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="study-1">
+        <header><span>CGNAT <i>/</i> odpowiedź serwera</span><small>05 <i>/</i> 22</small></header>
+        <h2>Do kogo wróci odpowiedź na port 51824?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-1">
+            <desc id="sample-1">Do kogo wróci odpowiedź na port 51824?</desc>
+            <text x="1410" y="277" class="name" text-anchor="middle">Serwer WWW</text>
+            <text x="1410" y="336" class="mono sky" text-anchor="middle">192.0.2.80</text>
+            <text x="801" y="277" class="name" text-anchor="middle">CGNAT operatora</text>
+            <text x="801" y="336" class="mono sky" text-anchor="middle">198.51.100.10</text>
+            <text x="80" y="277" class="name" text-anchor="start">Łącze abonenta</text>
+            <g>
+              <circle cx="159" cy="417" r="48" class="node"/>
+              <text x="159" y="429" class="mono big" text-anchor="middle">A</text>
+            </g>
+            <g>
+              <circle cx="159" cy="621" r="48" class="node"/>
+              <text x="159" y="633" class="mono big" text-anchor="middle">B</text>
+            </g>
+            <path d="M210 417H428Q466 417 495 450L598 515M210 621H428Q466 621 495 588L598 523" class="trace muted" />
+            <path d="M1458 519H1002" class="trace muted" />
+            <rect x="598" y="376" width="404" height="291" rx="14" class="table"/>
+            <text x="800" y="433" class="sky" text-anchor="middle">Mapowania TCP</text>
+            <path d="M598 460H1002" class="trace muted" />
+            <text x="801" y="533" class="big mono query" text-anchor="middle">?</text>
+            <text x="801" y="627" class="big mono query" text-anchor="middle">?</text>
+            <g class="returning">
+              <path d="M1110 478H1328V560H1110L1066 519Z" class="gold-fill"/>
+              <text x="1201" y="533" class="mono dark big" text-anchor="middle">:51824</text>
+            </g>
+            <g class="fragment lookup" data-fragment-index="0">
+              <text x="800" y="533" class="mono big" text-anchor="middle">A   ↔   51824</text>
+              <text x="800" y="627" class="mono big" text-anchor="middle">B   ↔   53110</text>
+            </g>
+            <g class="fragment found" data-fragment-index="1">
+              <rect x="622" y="478" width="356" height="79" rx="9" class="outline"/>
+              <path d="M1066 519H1005" class="trace amber-trace" marker-end="url(#goldhead)"/>
+            </g>
+            <g class="fragment picked" data-fragment-index="2">
+              <path d="M598 515L495 450Q466 417 428 417H220" class="trace amber-trace growing reverse" marker-end="url(#goldhead)"/>
+              <circle cx="159" cy="417" r="61" class="outline"/>
+              <text x="800" y="788" class="large" text-anchor="middle">Czy to wystarczy, żeby wskazać konkretny laptop?</text>
+            </g>
+            <text x="800" y="788" class="mono lead" text-anchor="middle">Serwer wysyła odpowiedź na 198.51.100.10:51824.</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          <div data-cue="0"><strong>05/22 · 13–16 min · Wejście</strong>
+            <p><strong>Wskaż żółty pakiet po prawej. Poproś o wskazanie A lub B z pamięci.</strong></p>
+            <p>Serwer dostał żądanie i wysyła odpowiedź. Z punktu widzenia serwera cel to teraz wspólny publiczny adres i port 51824. Czy serwer musi wiedzieć, że w mieszkaniu A mamy router, telefon i laptop? Nie. Odpowiada drugiemu końcowi połączenia, tak jak go widzi. Kto w takim razie wykona następny wybór?</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2" target="_blank" rel="noopener">RFC 3022, pkt 2.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>05/22 · 13–16 min · Klik 1/3</strong>
+            <p><strong>Pokaż dwa wiersze mapowania. Daj 10 sekund na wybór.</strong></p>
+            <p>To uproszczony wycinek aktywnej tablicy. Ograniczyłem go do TCP, jednej chwili i jednego serwera. W rzeczywistej tablicy po drugiej stronie byłyby adresy i porty, a litery A i B pomagają nam śledzić łącza. Gdy połączenia powstawały, translator zachował oba przypisania. Poszukajcie teraz numeru z żółtego pola.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2" target="_blank" rel="noopener">RFC 3022, pkt 2.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>05/22 · 13–16 min · Klik 2/3</strong>
+            <p><strong>Zatrzymaj obraz przy obramowanym wierszu.</strong></p>
+            <p>Pasuje pierwszy wiersz. Translator zmieni adres i port docelowy zgodnie z mapowaniem i przekaże dane dalej. Za chwilę domowy router może wykonać analogiczny krok dla konkretnego urządzenia. Który z tych dwóch etapów opisuje nasza tabela?</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2" target="_blank" rel="noopener">RFC 3022, pkt 2.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>05/22 · 13–16 min · Klik 3/3</strong>
+            <p><strong>Wskaż A. Poproś o rozdzielenie działania sieci teraz i analizy po tygodniu.</strong></p>
+            <p>Dotarliśmy do łącza. To wystarcza do przekazania odpowiedzi na tym odcinku. Wyobraźcie sobie jednak, że wracam z pytaniem po tygodniu. Wpis mógł już wygasnąć, a port zostać użyty ponownie. Potrzebuję historycznego zapisu z odpowiedniego czasu. Jeżeli takiego zapisu nie ma, nie odtworzę go ze stanu dzisiejszego.</p>
+            <p>Za chwilę pokażę wam na dwóch terminalach, jak łatwo ważne pole może zniknąć z dokumentacji działającego połączenia.</p>
+            <p><strong>Pokaz A · 16–20 min · Przełącz na wirtualkę. Dwa terminale obok siebie. Powiększ czcionkę. W lewym uruchom serwer w pustym katalogu.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">cd &quot;$(mktemp -d)&quot;
+python3 -m http.server 8000 --bind 127.0.0.1</pre>
+            <p>Oba programy działają na tej samej maszynie. Adres 127.0.0.1 prowadzi z powrotem do niej. Tutaj zobaczycie porty i logowanie. CGNAT został na rysunku. Popatrzcie na lewą stronę. Na którym porcie czeka serwer?</p>
+            <p><strong>17–18 · W prawym terminalu wykonaj raz. Wskaż oba końce.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">curl -sS -o /dev/null \
+  -w &#x27;klient %{local_ip}:%{local_port}   serwer %{remote_ip}:%{remote_port}\n&#x27; \
+  http://127.0.0.1:8000/</pre>
+            <p>Curl odrzucił treść odpowiedzi i wypisał adresy z portami. Odczytajcie na głos numer klienta. Spróbujcie odnaleźć ten sam numer w wierszu, który właśnie dopisał serwer po lewej. Który port może się zmienić, kiedy uruchomię curl jeszcze raz?</p>
+            <p><strong>18–19 · Powtórz polecenie klienta strzałką w górę i Enter. Daj 20 sekund na porównanie.</strong></p>
+            <p>Serwer nadal słucha na 8000. Kolejne uruchomienie klienta zwykle dostaje inny port źródłowy. Jeśli numer się powtórzył, mamy dobry przykład tego, dlaczego sam numer nie jest trwałym identyfikatorem. Sprawdźcie, co zachował serwer. W domyślnym formacie tego logu mam adres klienta, metodę, ścieżkę i wynik. Brakuje portu klienta. Połączenie działało, chociaż po fakcie w logu zabrakło nam pola do porównania.</p>
+            <p><strong>Awaryjnie pokaż w edytorze fikcyjne wyniki. Ostatnie dwa wiersze to skrót logu.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">127.0.0.1:51824 → 127.0.0.1:8000
+127.0.0.1:53110 → 127.0.0.1:8000
+127.0.0.1  GET /  200
+127.0.0.1  GET /  200</pre>
+            <p><strong>19–20 · Zatrzymaj serwer na 8000 przez Ctrl+C. Wróć do prezentacji. Jedno → otwiera slajd 6.</strong></p>
+            <p>Zapamiętajcie różnicę między tym, co było potrzebne w chwili transmisji, a tym, co po niej pozostało. Teraz wstawimy między klienta a stronę jeszcze jedno urządzenie.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2" target="_blank" rel="noopener">RFC 3022, pkt 2.2</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python http.server</a> · <a href="https://curl.se/docs/manpage.html" target="_blank" rel="noopener">curl --write-out</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="vpn" data-auto-animate data-auto-animate-id="network">
+        <header><span>VPN <i>/</i> enkapsulacja</span><small>06 <i>/</i> 22</small></header>
+        <h2>Gdzie kończy się tunel VPN?</h2>
+        <div class="scene" data-id="route"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>06/22 · 20–24 min · Wejście</strong>
+            <p><strong>20–21 · Wskaż końce cienkiej linii HTTPS. Poproś o odtworzenie układu z pamięci.</strong></p>
+            <p>Wróćmy do przeglądarki. Jeszcze nie włączyłem VPN. Adres docelowy pakietu prowadzi do serwisu WWW. Po drodze jest sieć operatora. Które pole mógłbym w niej zobaczyć, a które odczytam dopiero po stronie aplikacji? Operator może odczytać z nagłówka adres docelowy. Ścieżkę żądania chroni TLS.</p>
+            <p>Wskażcie, gdzie zaczyna się i kończy ochrona oznaczona kłódką. Zapamiętajcie te dwa punkty. Za chwilę zmieni się trasa. Sprawdźcie, czy razem z nią przesuną się końce HTTPS.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>06/22 · 20–24 min · Klik 1/3</strong>
+            <p><strong>21–22 · Pokaż początek i koniec szerokiego pasa, następnie adres pod operatorem.</strong></p>
+            <p>Włączam klienta VPN. Przyjmijmy, że wybraliśmy pełny tunel i także zapytania DNS idą tą drogą. System ma wirtualny interfejs sieciowy. Reguły routingu kierują do niego pakiet przeznaczony dla serwisu. Program VPN musi jeszcze dostarczyć ten pakiet do bramy. Dlatego na fizycznym łączu widzimy teraz jako cel 203.0.113.20.</p>
+            <p>Czy ten adres to serwis z forum? To adres bramy. W firmie administrator może ustawić inne reguły i kierować tędy wyłącznie ruch do wybranych sieci. Samo świecące się oznaczenie VPN nie odpowiada więc na pytanie o trasę konkretnej aplikacji.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>06/22 · 20–24 min · Klik 2/3</strong>
+            <p><strong>22–23 · Przeczytaj dolny przekrój od lewej. Porównaj TCP ze slajdu 3 z UDP tutaj.</strong></p>
+            <p>Na dole mamy przykład WireGuard. Pojawia się IP, potem UDP, a głębiej ukryty jest cały wcześniejszy pakiet IP. Ktoś może teraz zapytać, jak to możliwe, że nasza strona używa TCP, skoro na ekranie jest UDP. To są opisy dwóch różnych poziomów. UDP służy tutaj do dostarczenia danych WireGuard do drugiego końca tunelu. W środku nadal przenosimy pakiet z segmentem TCP.</p>
+            <p>Narysowałem wybrane pola. Pomijamy pola własne protokołu WireGuard i rzeczywiste długości. Co musi zrobić brama, aby pakiet mógł ruszyć do serwisu?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>06/22 · 20–24 min · Klik 3/3</strong>
+            <p><strong>23–24 · Wskaż koniec tunelu, ciągłość HTTPS i IP w logu.</strong></p>
+            <p>Brama weryfikuje i odszyfrowuje dane tunelu, odzyskuje pakiet i kieruje go dalej. W naszej usłudze przy wyjściu odbywa się także translacja adresu źródłowego. Strona zapisuje adres wyjścia. Tu dla prostoty jest taki sam jak adres wejściowy bramy. W innych konfiguracjach adresy mogą się różnić.</p>
+            <p>Mamy trzy osobne czynności. Opakowanie pozwala dostarczyć pakiet do bramy. Szyfrowanie chroni go po drodze. Translacja decyduje, jakie źródło zobaczy serwis w tym przykładzie. Prześledźmy jeszcze raz pojedynczy pakiet, tym razem zatrzymując go w każdym punkcie.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="study-2">
+        <header><span>WireGuard <i>/</i> dwa adresy docelowe</span><small>07 <i>/</i> 22</small></header>
+        <h2>Dlaczego operator widzi inny adres?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-2">
+            <desc id="sample-2">Dlaczego operator widzi inny adres?</desc>
+            <path d="M166 347H1412" class="trace muted" marker-end="url(#bluehead)"/>
+            <text x="168" y="295" class="name" text-anchor="middle">Klient</text>
+            <circle cx="168" cy="347" r="13" class="node"/>
+            <text x="526" y="295" class="name" text-anchor="middle">Operator</text>
+            <circle cx="526" cy="347" r="13" class="node"/>
+            <text x="920" y="295" class="name" text-anchor="middle">Brama VPN</text>
+            <circle cx="920" cy="347" r="13" class="node"/>
+            <text x="1434" y="295" class="name" text-anchor="middle">Serwis WWW</text>
+            <circle cx="1434" cy="347" r="13" class="node"/>
+            <g class="traveller">
+              <path d="M142 325h46l25 22-25 22h-46Z" class="gold-fill"/>
+            </g>
+            <text x="920" y="414" class="mono sky" text-anchor="middle">203.0.113.20</text>
+            <text x="1434" y="414" class="mono sky" text-anchor="middle">192.0.2.80</text>
+            <g class="inner">
+              <rect x="480" y="516" width="640" height="123" rx="8" class="table"/>
+              <text x="800" y="589" class="mono" text-anchor="middle">IP → 192.0.2.80  |  TCP  |  TLS</text>
+            </g>
+            <g class="fragment tunnel" data-fragment-index="0">
+              <g class="shell">
+                <rect x="97" y="486" width="1406" height="183" rx="13" class="outline"/>
+                <text x="409" y="566" class="mono big amber" text-anchor="middle">IP → 203.0.113.20</text>
+                <text x="409" y="618" class="mono sub" text-anchor="middle">UDP  /  WireGuard</text>
+                <rect x="767" y="513" width="652" height="129" rx="8" fill="url(#cipher)"/>
+                <text x="1093" y="589" class="name" text-anchor="middle">Zaszyfrowany pakiet IP</text>
+              </g>
+            </g>
+            <g class="fragment at-provider" data-fragment-index="1">
+              <text x="800" y="785" class="large" text-anchor="middle">Operator widzi połączenie z bramą VPN.</text>
+            </g>
+            <g class="fragment at-gateway" data-fragment-index="2">
+              <text x="800" y="785" class="name" text-anchor="middle">Brama zdejmuje osłonę VPN. Dane TLS pozostają zaszyfrowane.</text>
+            </g>
+            <g class="fragment at-server" data-fragment-index="3">
+              <text x="800" y="785" class="large" text-anchor="middle">Serwis kończy TLS i odczytuje żądanie.</text>
+              <rect x="473" y="505" width="654" height="145" rx="8" class="message"/>
+              <text x="800" y="593" class="mono dark huge" text-anchor="middle">POST /wiadomosci</text>
+            </g>
+            <text x="800" y="785" class="large intro" text-anchor="middle">Przeglądarka wysyła żądanie HTTPS do serwisu WWW.</text>
+            <text x="800" y="785" class="large quiz" text-anchor="middle">Który adres odczyta operator z nagłówka IP?</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          <div data-cue="0"><strong>07/22 · 24–30 min · Wejście</strong>
+            <p><strong>24–25 · Wskaż żółty znacznik i oba adresy. Poproś dwie osoby o odczytanie końcówek.</strong></p>
+            <p>Na górze są dwie różne maszyny. Brama kończy się dwudziestką, serwer osiemdziesiątką. Na dole widzicie pakiet, który został skierowany do wirtualnego interfejsu. Dokąd ma ostatecznie trafić? Do osiemdziesiątki. Porty i dane TLS nadal są częścią tego pakietu.</p>
+            <p>Zagrajmy w operatora. Interesuje was tylko to, co zaraz przejdzie po fizycznym łączu. Który adres zapiszecie w polu celu? Pokażcie jeden palec za bramą, dwa za serwisem. Za chwilę poproszę kogoś o uzasadnienie na podstawie rysunku.</p>
+            <details><summary>Źródła</summary><a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard, enkapsulacja IP</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>07/22 · 24–30 min · Klik 1/4</strong>
+            <p><strong>25–26 · Odsłoń opakowanie. Poproś osobę z sali o wskazanie nagłówka, według którego pracuje router.</strong></p>
+            <p>Wewnętrzny adres wciąż istnieje. Został zaszyfrowany razem z resztą pakietu. To, co widać po lewej, jest nowym nagłówkiem. Urządzenie po drodze musi móc zdecydować, dokąd wysłać datagram. Wybiera trasę na podstawie widocznego adresu bramy.</p>
+            <p>Spróbujcie teraz odtworzyć ścieżkę do forum wyłącznie z pól, które widzicie. Czy znajdziecie tutaj choćby słowo „wiadomosci”? Czy wiemy, czy to wysłanie formularza, czy odczyt strony? Dla różnych działań w przeglądarce adres zewnętrzny może być dokładnie taki sam.</p>
+            <details><summary>Źródła</summary><a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard, enkapsulacja IP</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>07/22 · 24–30 min · Klik 2/4</strong>
+            <p><strong>26–27 · Zatrzymaj znacznik przy operatorze. Zbierz trzy obserwacje i jedną hipotezę.</strong></p>
+            <p>Z perspektywy operatora widzimy transmisję do 203.0.113.20. Można obserwować również momenty wysyłania datagramów, ich długości i kierunki. Jeżeli wiem z innego źródła, że pod tym adresem działa usługa VPN, mogę tę wiedzę zestawić z zapisem połączenia. To dodatkowa informacja o adresie.</p>
+            <p>Student z tyłu sali mógłby zapytać, czy po bardzo dużej liczbie bajtów rozpoznam film. Co jeszcze mogło spowodować taki ruch? Aktualizacja programu, synchronizacja zdjęć, pobranie materiałów z zajęć. Obserwacja wielkości transferu dopuszcza kilka wyjaśnień. Poszukajmy punktu, w którym można odczytać więcej.</p>
+            <details><summary>Źródła</summary><a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard, enkapsulacja IP</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>07/22 · 24–30 min · Klik 3/4</strong>
+            <p><strong>27–29 · Pokaż zmianę adresu pod bramą. Daj parom 30 sekund na ułożenie odpowiedzi.</strong></p>
+            <p>Co właśnie wróciło na ekran? Adres 192.0.2.80, TCP i TLS. Brama zna adres źródłowy, z którego dochodzą do niej datagramy klienta, oraz docelowy adres odzyskanego pakietu. Jeśli przed klientem jest CGNAT, tym pierwszym adresem może być publiczny adres współdzielony.</p>
+            <p>Porozmawiajcie przez chwilę z osobą obok. Jedna osoba odpowiada na pytanie, czy brama potrafi skierować pakiet do właściwego serwera. Druga odpowiada, czy potrafi z tego pakietu przeczytać treść wpisu. Każda ma wskazać jedno pole na ekranie, które uzasadnia odpowiedź.</p>
+            <p>Dla pierwszego pytania mamy docelowy IP. Dla drugiego wciąż widzimy TLS. Klucze, którymi brama otworzyła dane WireGuard, służą do obsługi tunelu. Przeglądarka uzgodniła ochronę HTTPS z innym partnerem. Dlatego zakończenie jednego szyfrowania pozostawia drugie.</p>
+            <details><summary>Źródła</summary><a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard, enkapsulacja IP</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>07/22 · 24–30 min · Klik 4/4</strong>
+            <p><strong>29–30 · Przesuń uwagę na serwis. Zapytaj o log przed następnym slajdem.</strong></p>
+            <p>Teraz jesteśmy po stronie usługi kończącej TLS. Wraca czytelne żądanie POST. Serwis może z niego odczytać ścieżkę, nagłówki i zawartość formularza. Czy za tydzień odczytamy z dziennika całą treść wiadomości? Wróćcie myślą do terminala. To zależy od tego, co zapisano. Aplikacja może przechowywać wiadomość w bazie, a w dzienniku HTTP tylko metodę, ścieżkę i kod odpowiedzi.</p>
+            <p>Zróbmy doświadczenie kontrolne. Zmienimy dokładnie jedną rzecz i sprawdzimy, komu przybędzie informacji.</p>
+            <details><summary>Źródła</summary><a href="https://www.wireguard.com/" target="_blank" rel="noopener">WireGuard, enkapsulacja IP</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="post" data-auto-animate data-auto-animate-id="network">
+        <div class="before-cut">
+  <header><span>VPN <i>/</i> widoczność danych</span><small>08 <i>/</i> 22</small></header>
+          <h2>Kto widzi żądanie POST?</h2>
+          <div class="scene"></div>
+          <span class="fragment restored" data-fragment-index="2"></span>
+        </div>
+        <div class="fragment cut history" data-fragment-index="3">
+          <header><span>Z akt <i>/</i> Ryan Lin i PureVPN <i>/</i> USA, 2017 r.</span><small>08 <i>/</i> 22</small></header>
+          <h2>Jakie informacje połączyły dom i miejsce pracy?</h2>
+          <div class="scene"></div>
+          <footer>Streszczenie <i>/</i> United States v. Lin, oświadczenie agenta FBI, pkt 52.</footer>
+        </div>
+        <aside class="notes">
+          <div data-cue="0"><strong>08/22 · 30–35 min · Wejście</strong>
+            <p><strong>30–31 · Podziel salę na operatora, bramę i serwis. Daj grupom 20 sekund.</strong></p>
+            <p>Każdy zespół ma jedno zdanie. Powiedzcie, jaki adres widzicie i czy możecie przeczytać POST. Zakładamy prawidłowe HTTPS do serwisu, pełny tunel i brak dodatkowego urządzenia, które kończyłoby po drodze TLS. Zacznijmy od operatora, potem brama, na końcu serwis. Jeśli mówicie „widzę IP”, dopowiedzcie czyje.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.justice.gov/d9/press-releases/attachments/2017/10/06/lin_affidavit_complaint_0.pdf" target="_blank" rel="noopener">US v. Lin, pkt 52 (PDF)</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>08/22 · 30–35 min · Klik 1/5</strong>
+            <p><strong>31–32 · Odczytaj trzy kolumny. Poproś o poprawienie odpowiedzi, w których zabrakło właściciela adresu.</strong></p>
+            <p>Operator widzi klienta łączącego się z bramą. Brama może zestawić źródło tunelu z celem wewnętrznego pakietu. Serwis widzi adres wyjścia i własne żądanie po zakończeniu TLS. Czy wszystkie trzy miejsca dysponują już kompletną historią działania użytkownika? Nie wiemy nawet, czy prowadzą trwałe dzienniki.</p>
+            <p>Teraz w modelu zamieniamy HTTPS na zwykłe HTTP. VPN zostaje. Który zespół jako pierwszy w drodze od laptopa uzyska dostęp do treści?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.justice.gov/d9/press-releases/attachments/2017/10/06/lin_affidavit_complaint_0.pdf" target="_blank" rel="noopener">US v. Lin, pkt 52 (PDF)</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>08/22 · 30–35 min · Klik 2/5</strong>
+            <p><strong>32–33 · Prześledź przerywaną linię od bramy do serwisu.</strong></p>
+            <p>Treść pojawia się na bramie po zdjęciu ochrony VPN. Dalej na trasie do serwisu przesyłamy jawne HTTP. Operator na pierwszym odcinku wciąż widzi zaszyfrowane dane tunelu. Zwróćcie uwagę, jak precyzyjnie możemy teraz wskazać odcinek, na którym zmienia się poufność. Czy ktoś, kto używa VPN, może zrezygnować z HTTPS bez zmiany poziomu ochrony? Wskażcie miejsce, które rozstrzyga tę kwestię.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.justice.gov/d9/press-releases/attachments/2017/10/06/lin_affidavit_complaint_0.pdf" target="_blank" rel="noopener">US v. Lin, pkt 52 (PDF)</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>08/22 · 30–35 min · Klik 3/5</strong>
+            <p><strong>33–34 · Przywróć HTTPS. Zapytaj, jakie dane nadal mogłyby połączyć dwie wizyty.</strong></p>
+            <p>Kłódka wróciła. Załóżmy, że rano korzystam z usługi VPN z domu, po południu z sieci w pracy. Za każdym razem uwierzytelniam się u tego samego dostawcy. Czy do powiązania tych połączeń potrzebna jest mu treść tego, co piszę na forum? Jakie dwie informacje wystarczyłyby do postawienia hipotezy o wspólnym użytkowniku usługi?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.justice.gov/d9/press-releases/attachments/2017/10/06/lin_affidavit_complaint_0.pdf" target="_blank" rel="noopener">US v. Lin, pkt 52 (PDF)</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>08/22 · 30–35 min · Klik 4/5</strong>
+            <p><strong>34–34:30 · Wskaż oba źródła i środek diagramu. Zmieniamy sprawę.</strong></p>
+            <p>W oświadczeniu agenta FBI w sprawie Ryana Lina z 2017 roku opisano, że PureVPN powiązał dwa źródłowe adresy IP z tym samym klientem usługi. Jeden dotyczył łącza domowego, drugi sieci pracodawcy. Jakiego ustalenia nadal nam brakuje, gdy pytamy o konkretną osobę przy komputerze?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.justice.gov/d9/press-releases/attachments/2017/10/06/lin_affidavit_complaint_0.pdf" target="_blank" rel="noopener">US v. Lin, pkt 52 (PDF)</a></details>
+          </div>
+          <div data-cue="5" hidden><strong>08/22 · 30–35 min · Klik 5/5</strong>
+            <p><strong>34:30–35 · Wskaż zegar. Zakończ przykład na tym kroku.</strong></p>
+            <p>Śledczy zestawiali też czasy dostępu do kont. To odrębna przesłanka. Opisujemy informacje dostępne w tej sprawie w 2017 roku. Dzisiejszą politykę dostawcy trzeba byłoby sprawdzić osobno. Na naszym schemacie VPN jedna brama miała szczególnie dobry widok. Co się zmieni, jeżeli podzielimy zadania między kilka węzłów?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/choosing-vpn-thats-right-you" target="_blank" rel="noopener">EFF o VPN</a> · <a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://www.justice.gov/d9/press-releases/attachments/2017/10/06/lin_affidavit_complaint_0.pdf" target="_blank" rel="noopener">US v. Lin, pkt 52 (PDF)</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="study-3">
+        <header><span>Tor <i>/</i> zestawianie obwodu</span><small>09 <i>/</i> 22</small></header>
+        <h2>Czy klient łączy się bezpośrednio z Exit?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-3">
+            <desc id="sample-3">Czy klient łączy się bezpośrednio z Exit?</desc>
+            <text x="165" y="299" class="name" text-anchor="middle">Klient</text>
+            <g>
+              <circle cx="165" cy="421" r="48" class="node"/>
+              <text x="165" y="433" class="mono big" text-anchor="middle">K</text>
+            </g>
+            <path d="M221 421H519 M641 421H932 M1054 421H1345" class="trace guide"/>
+            <text x="580" y="299" class="name" text-anchor="middle">Guard</text>
+            <g>
+              <circle cx="580" cy="421" r="48" class="node"/>
+              <text x="580" y="433" class="mono big" text-anchor="middle">G</text>
+            </g>
+            <g class="fragment key key-0" data-fragment-index="0">
+              <path d="M222 421H519" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="370" y="390" class="mono sky" text-anchor="middle">CREATE2</text>
+              <circle cx="580" cy="421" r="63" class="outline"/>
+              <text x="165" y="579" class="mono amber" text-anchor="middle">Klucze</text>
+              <text x="580" y="579" class="mono amber" text-anchor="middle">Klucze G</text>
+              <text x="94" y="633" class="mono amber big" text-anchor="middle">G</text>
+              <text x="800" y="741" class="large summary" text-anchor="middle">Klient uzgadnia klucze z pierwszym węzłem.</text>
+            </g>
+            <text x="993" y="299" class="name" text-anchor="middle">Middle</text>
+            <g>
+              <circle cx="993" cy="421" r="48" class="node"/>
+              <text x="993" y="433" class="mono big" text-anchor="middle">M</text>
+            </g>
+            <g class="fragment key key-1" data-fragment-index="1">
+              <path d="M165 491V503H579" class="trace amber-trace growing extension" marker-end="url(#goldhead)"/>
+              <text x="360" y="548" class="mono amber extension" text-anchor="middle">EXTEND2</text>
+              <path d="M635 421H932" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="783" y="390" class="mono sky" text-anchor="middle">CREATE2</text>
+              <circle cx="993" cy="421" r="63" class="outline"/>
+              <text x="993" y="579" class="mono amber" text-anchor="middle">Klucze M</text>
+              <text x="165" y="633" class="mono amber big" text-anchor="middle">M</text>
+              <text x="800" y="741" class="large summary" text-anchor="middle">Klient uzgadnia klucze z Middle za pośrednictwem Guard.</text>
+            </g>
+            <text x="1406" y="299" class="name" text-anchor="middle">Exit</text>
+            <g>
+              <circle cx="1406" cy="421" r="48" class="node"/>
+              <text x="1406" y="433" class="mono big" text-anchor="middle">E</text>
+            </g>
+            <g class="fragment key key-2" data-fragment-index="2">
+              <path d="M165 491V503H992" class="trace amber-trace growing extension" marker-end="url(#goldhead)"/>
+              <text x="360" y="548" class="mono amber extension" text-anchor="middle">EXTEND2</text>
+              <path d="M1048 421H1345" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="1196" y="390" class="mono sky" text-anchor="middle">CREATE2</text>
+              <circle cx="1406" cy="421" r="63" class="outline"/>
+              <text x="1406" y="579" class="mono amber" text-anchor="middle">Klucze E</text>
+              <text x="236" y="633" class="mono amber big" text-anchor="middle">E</text>
+              <text x="800" y="741" class="large summary" text-anchor="middle">Klient uzgadnia klucze z Exit przez Guard i Middle.</text>
+            </g>
+            <text x="800" y="741" class="large intro" text-anchor="middle">Dokąd klient wyśle pierwszą wiadomość?</text>
+            <g class="fragment explain" data-fragment-index="1">
+              <text x="800" y="823" class="sub" text-anchor="middle">Klient wysyła EXTEND2 przez gotową część obwodu. Ostatni węzeł wysyła dalej CREATE2.</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="notes">
+          <div data-cue="0"><strong>09/22 · 35–40 min · Wejście</strong>
+            <p><strong>35–36 · Wskaż K, potem trzy kółka. Poproś trzy osoby o przyjęcie ról G, M i E.</strong></p>
+            <p>Zostawiamy VPN. Na tym rysunku laptop korzysta z Tor Browser, a celem będzie zwykła strona WWW. Na razie strony nawet nie narysowałem. Najpierw klient Tora ma zbudować obwód. Pokażę typowy przykład z trzema przekaźnikami, bez mostka i dodatkowego VPN.</p>
+            <p>Wyobraźcie sobie, że chcę uzgodnić z trzema osobami na sali trzy różne zestawy kluczy. Zależy mi jednak na tym, żeby tylko pierwsza osoba dostała połączenie bezpośrednio ode mnie. Jak mogę przekazać wiadomość trzeciej osobie? Co powinna zrobić pierwsza? Wysłuchajmy pomysłu, a potem porównamy go z komunikatami na rysunku.</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/tor-spec/creating-circuits.html" target="_blank" rel="noopener">Specyfikacja Tora, budowa obwodu</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>09/22 · 35–40 min · Klik 1/3</strong>
+            <p><strong>36–37 · Wskaż CREATE2 i obie litery G pod węzłami.</strong></p>
+            <p>Zaczynamy od węzła wejściowego, czyli Guard. Klient wybiera trasę, korzystając z informacji o przekaźnikach w sieci Tor. Do pierwszego przekaźnika wysyła komunikat CREATE2, który rozpoczyna uzgadnianie kluczy dla tego odcinka obwodu. Wraca odpowiedź. Pokazuję stan po zakończeniu tej wymiany.</p>
+            <p>Litera G pojawiła się w dwóch miejscach. Pokażcie je. Klient i Guard dysponują odpowiadającym sobie materiałem kryptograficznym. W rzeczywistości mamy między innymi oddzielne klucze dla obu kierunków. Skracam je do jednej litery. Co powinienem zrobić teraz, jeżeli nie chcę nawiązywać bezpośredniego połączenia z drugim przekaźnikiem?</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/tor-spec/creating-circuits.html" target="_blank" rel="noopener">Specyfikacja Tora, budowa obwodu</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>09/22 · 35–40 min · Klik 2/3</strong>
+            <p><strong>37–38:30 · Najpierw pokaż żółte EXTEND2, potem niebieskie CREATE2. Poproś osobę M o wskazanie bezpośredniego sąsiada.</strong></p>
+            <p>Proszę pierwszy węzeł o rozszerzenie obwodu. Ta prośba to EXTEND2. Przenosi między innymi dane potrzebne do rozpoczęcia uzgadniania kluczy z następnym węzłem. Guard wysyła CREATE2 do Middle. Odpowiedź wraca przez Guard do klienta.</p>
+            <p>Ważne są tu dwa pytania. Kto przekazał wiadomość do Middle? Guard. Kto uzgodnił z Middle nowy zestaw kluczy obwodu? Klient. Znajdźcie M na ekranie. Mamy tę literę pod klientem i pod Middle. Przekazanie wiadomości uzgadniającej klucz nie daje automatycznie pośrednikowi tego klucza.</p>
+            <p>Wyobraźcie sobie teraz, że dokładamy Exit. Do kogo ma dotrzeć kolejna prośba o rozszerzenie? Pokażcie palcem węzeł, który będzie musiał wysłać następne CREATE2.</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/tor-spec/creating-circuits.html" target="_blank" rel="noopener">Specyfikacja Tora, budowa obwodu</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>09/22 · 35–40 min · Klik 3/3</strong>
+            <p><strong>38:30–40 · Prześledź dolną strzałkę do M i górną od M do E. Policz z grupą zestawy kluczy.</strong></p>
+            <p>Żółta strzałka biegnie przez gotową część obwodu, więc komunikat przechodzi przez Guard i dociera do Middle. To Middle kontaktuje się z Exit. Klient kończy uzgadnianie przez zbudowaną trasę. Proszę teraz trzy osoby o odczytanie liter pod własnymi węzłami. Ja jako klient mam G, M oraz E. Każdy z was ma swój zestaw.</p>
+            <p>Ile z tych trzech przekaźników otrzymało bezpośrednie połączenie z mojego laptopa w tym obwodzie? Jeden. Ile zestawów kluczy uzgodnił klient? Trzy. Ta różnica za chwilę wyjaśni nam cały rysunek z warstwami.</p>
+            <p>Mamy obwód i możemy za jego pośrednictwem otworzyć strumień do strony. Teraz do rysunku dołożę serwis. Zapamiętajcie, kto rozmawiał bezpośrednio z kim.</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/tor-spec/creating-circuits.html" target="_blank" rel="noopener">Specyfikacja Tora, budowa obwodu</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="circuit" data-auto-animate data-auto-animate-id="network">
+        <header><span>Tor <i>/</i> obwód do WWW</span><small>10 <i>/</i> 22</small></header>
+        <h2>Co wie każdy z trzech węzłów?</h2>
+        <div class="scene" data-id="route"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>10/22 · 40–44 min · Wejście</strong>
+            <p><strong>40–41 · Zasłoń ręką skrajne punkty i wskaż trzy przekaźniki.</strong></p>
+            <p>Na rysunku widzimy całość, bo jesteśmy autorami schematu. Każdy przekaźnik ma lokalny widok. Poproszę trzy osoby z poprzedniego ćwiczenia, żeby mówiły wyłącznie o swoim fragmencie połączenia. Jakie dwa urządzenia znajdują się bezpośrednio po waszych stronach? I czy z samej roli w obwodzie znacie jednocześnie adres źródłowy klienta oraz adres serwera?</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://support.torproject.org/tor-browser/security/guard-relay/" target="_blank" rel="noopener">Guard</a> · <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/" target="_blank" rel="noopener">Praktyki Tor Browser</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>10/22 · 40–44 min · Klik 1/3</strong>
+            <p><strong>41–42 · Odczytaj sąsiadów Guard. Wskaż pierwszy odcinek.</strong></p>
+            <p>Guard dostaje połączenie z adresu klienta widocznego po drodze przez Internet. To może być wspólny adres operatora. Dalej ma kontakt z Middle. Dla tej transmisji widzi też rytm i ilość danych.</p>
+            <p>Dlaczego klient używa względnie stałego węzła wejściowego? Gdyby przy każdym otwarciu strony losował wejście spośród wszystkich możliwych przekaźników, z czasem pokazałby swój adres wielu różnym operatorom węzłów. Ograniczona grupa wejść zmniejsza tę ekspozycję. Czy to daje gwarancję, że wybrane wejście jest godne zaufania? Takiej gwarancji nie mamy.</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://support.torproject.org/tor-browser/security/guard-relay/" target="_blank" rel="noopener">Guard</a> · <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/" target="_blank" rel="noopener">Praktyki Tor Browser</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>10/22 · 40–44 min · Klik 2/3</strong>
+            <p><strong>42–43 · Wskaż obie wyróżnione strzałki przy Middle.</strong></p>
+            <p>Pośrodku mamy przekaźnik z kontaktami do Guard i do Exit. Który z tych sąsiadów jest laptopem? Żaden. Który jest naszym forum? Też żaden. Middle przyjmuje dane na jednym połączeniu i przekazuje je na drugim. Posiada również lokalną informację pozwalającą mu skojarzyć odcinki obwodu.</p>
+            <p>Czy to oznacza, że czasu transmisji nie da się już z niczym porównać? Czas nadal płynie i ruch nadal można mierzyć. Oceniając możliwości obserwatora, trzeba jeszcze zapytać, w ilu miejscach dysponuje on pomiarami.</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://support.torproject.org/tor-browser/security/guard-relay/" target="_blank" rel="noopener">Guard</a> · <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/" target="_blank" rel="noopener">Praktyki Tor Browser</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>10/22 · 40–44 min · Klik 3/3</strong>
+            <p><strong>43–44 · Wskaż Exit, serwis i IP pod serwisem. Porównaj z końcówką .20 dla VPN.</strong></p>
+            <p>Exit dostaje dane od Middle i zestawia połączenie do zwykłego serwisu WWW. Tutaj zna cel. W naszym przykładzie forum zapisuje 192.0.2.30, czyli adres wyjścia. Forum nadal może rozpoznać użytkownika, który się zalogował.</p>
+            <p>Zauważcie też zakres działania programu. Uruchomiliśmy Tor Browser. Czy równolegle działający klient poczty na tym laptopie na pewno wysyła dane tą samą trasą? Sama obecność przeglądarki niczego takiego nie przesądza. Wróćmy do POST. Co dokładnie przechodzi przez ręce naszej trójki?</p>
+            <details><summary>Źródła</summary><a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://support.torproject.org/tor-browser/security/guard-relay/" target="_blank" rel="noopener">Guard</a> · <a href="https://support.torproject.org/tor-browser/security/using-tb-safely/" target="_blank" rel="noopener">Praktyki Tor Browser</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="layers" data-auto-animate data-auto-animate-id="network">
+        <header><span>Tor <i>/</i> szyfrowanie warstwowe</span><small>11 <i>/</i> 22</small></header>
+        <h2>Co odsłania każda warstwa?</h2>
+        <div class="scene" data-id="route"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>11/22 · 44–48 min · Wejście</strong>
+            <p><strong>44–45 · Wskaż złoty rdzeń. Poproś o przewidzenie kolejności. Jeśli masz tablicę, zapisz TLS i zostaw miejsce na trzy nawiasy.</strong></p>
+            <p>Przeglądarka przygotowała dane HTTPS. Tor przenosi bajty strumienia w porcjach nazywanych komórkami. Na dole rysuję logicznie ochronę danych w jednej takiej porcji. Rozmiary warstw są umowne. Przypomnijcie sobie z VPN cały wewnętrzny pakiet IP. Tutaj śledzimy dane strumienia.</p>
+            <p>Chcę, żeby pierwszy węzeł mógł wykonać pierwszy krok, a ostatni krok przypadł wyjściu. Od którego klucza muszę zacząć u siebie? Zapiszcie na kartce trzy litery w kolejności szyfrowania.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>11/22 · 44–48 min · Klik 1/6</strong>
+            <p><strong>Wskaż kropkowany obrys.</strong></p>
+            <p>Zaczynam od E. Skoro Exit ma usunąć swoją warstwę jako ostatni, jego warstwa musi znaleźć się najbliżej danych TLS. Kto dysponuje pasującym kluczem? Klient oraz Exit. Na tym etapie wszystko nadal dzieje się na laptopie.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>11/22 · 44–48 min · Klik 2/6</strong>
+            <p><strong>Przejdź do linii przerywanej.</strong></p>
+            <p>Teraz używam M. Chronię wynik poprzedniej operacji. Po usunięciu tej warstwy w środku pozostanie jeszcze ochrona przeznaczona dla Exit. Gdybym już teraz oddał tę porcję do Guard, jakiego klucza by mu brakowało?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>11/22 · 44–48 min · Klik 3/6</strong>
+            <p><strong>Wskaż ciągły obrys. Poproś grupę o odczytanie od zewnątrz do środka.</strong></p>
+            <p>Dodaję G. Kolejność wykonywanych u mnie operacji to E, M, G. Od zewnątrz widzicie G, M, E. Dopiero tak przygotowane dane wysyłam do pierwszego węzła. Osoba grająca Guard ma prawo usunąć jeden obrys. Który?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>11/22 · 44–48 min · Klik 4/6</strong>
+            <p><strong>Przenieś wskaźnik na Guard, następnie na pozostałe dwa obrysy.</strong></p>
+            <p>Guard wykorzystuje swój klucz. Co ma przed sobą? Dane nadal chronione dla Middle i Exit. Z lokalnego stanu obwodu wie, gdzie je przekazać. Czy na tym etapie widać ścieżkę żądania? Spójrzcie, ile obrysów jeszcze zostało.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="5" hidden><strong>11/22 · 44–48 min · Klik 5/6</strong>
+            <p><strong>Wskaż Middle i kropkowaną linię.</strong></p>
+            <p>Middle wykonuje odpowiadającą mu operację. Przekazuje wynik do Exit. Została ostatnia warstwa Tora. Często właśnie tutaj pojawia się skrót myślowy, że po ostatnim odszyfrowaniu zawsze przeczytamy treść. Co przewidujecie w naszym przykładzie?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="6" hidden><strong>11/22 · 44–48 min · Klik 6/6</strong>
+            <p><strong>Zatrzymaj obraz na TLS na 15 sekund. Poproś o odpowiedź także dla HTTP.</strong></p>
+            <p>Exit zdjął ostatnią warstwę Tora. Nad trasą wciąż widać kłódkę, a na dole TLS. Przy poprawnym HTTPS treść posta odczyta dopiero serwis. Gdyby to było zwykłe HTTP, wyjście miałoby dostęp do jawnej treści. Teraz forum odpowiada. Kto nałoży warstwy w drugą stronę, skoro serwis WWW w ogóle nie uczestniczył w uzgadnianiu G, M i E?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="reply" data-auto-animate data-auto-animate-id="network">
+        <header><span>Tor <i>/</i> kierunek powrotny</span><small>12 <i>/</i> 22</small></header>
+        <h2>Kto szyfruje odpowiedź w drodze powrotnej?</h2>
+        <div class="scene" data-id="route"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>12/22 · 48–51 min · Wejście</strong>
+            <p><strong>48–49 · Zacznij od prawej. Poproś grupę o śledzenie kierunku grotów.</strong></p>
+            <p>Serwis obsłużył żądanie. Połączenie HTTPS działa w obu kierunkach. Zaszyfrowana odpowiedź wraca do węzła Exit. Na poprzednim slajdzie klient miał wszystkie trzy zestawy kluczy, więc mógł przygotować wszystkie warstwy przed wysłaniem. Czy Exit może zrobić to samo? Które klucze ma u siebie?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>12/22 · 48–51 min · Klik 1/5</strong>
+            <p><strong>Wskaż Exit i pierwszy obrys.</strong></p>
+            <p>Exit ma własny zestaw i używa klucza dla kierunku powrotnego. Zabezpiecza porcję danych odpowiedzi, którą przekaże do Middle. Nadal nie musiał poznać treści odpowiedzi HTTPS.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>12/22 · 48–51 min · Klik 2/5</strong>
+            <p><strong>Pokaż Middle i drugi obrys.</strong></p>
+            <p>Middle dodaje własną warstwę. Znów przypomnijcie sobie, kto ma odpowiadający jej klucz. Klient. Czy Middle potrzebuje klucza Exit, żeby wykonać swoją operację? Wystarcza mu otrzymany ciąg bajtów i jego własny stan obwodu.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>12/22 · 48–51 min · Klik 3/5</strong>
+            <p><strong>Zatrzymaj się przy Guard. Daj sali 10 sekund na podanie kolejności.</strong></p>
+            <p>Guard dodaje trzecią warstwę. Na ekranie mamy kształt znany z poprzedniego slajdu, ale teraz powstał w trzech różnych miejscach. Dane wracają do laptopa. Jaką kolejność usuwania warstw zapiszecie dla klienta?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>12/22 · 48–51 min · Klik 4/5</strong>
+            <p><strong>Wskaż podkreślony komputer i pozostający rdzeń.</strong></p>
+            <p>Klient Tora usuwa kolejno G, M i E, używając kluczy dla tego kierunku. Odzyskane dane trafiają do właściwego strumienia przeglądarki. Czy w tej chwili sam mechanizm Tora przekazał nam już wynik operacji HTTP? Został ostatni krok po stronie aplikacji.</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+          <div data-cue="5" hidden><strong>12/22 · 48–51 min · Klik 5/5</strong>
+            <p><strong>50–51 · Wskaż kod 201. Nawiąż do otwarcia.</strong></p>
+            <p>Przeglądarka sprawdza i odszyfrowuje dane TLS. Dla przykładowego HTTP/1.1 widzimy 201 Created. Pamiętacie tę liczbę z pierwszego wiersza? Tak może wyglądać wynik operacji widziany przez klienta. Sam kod odpowiedzi jest zgodny z każdą z omawianych tras. Nie ustaliliśmy nim, której użyto w sprawie 001.</p>
+            <p>Co stanie się z prawą częścią rysunku, jeśli usługa też działa w sieci Tor?</p>
+            <details><summary>Źródła</summary><a href="https://ssd.eff.org/module/what-should-i-know-about-encryption" target="_blank" rel="noopener">EFF o szyfrowaniu</a> · <a href="https://spec.torproject.org/intro/index.html" target="_blank" rel="noopener">Obwód Tora</a> · <a href="https://support.torproject.org/about-tor/how-tor-works/key-management/" target="_blank" rel="noopener">Klucze Tora</a> · <a href="https://spec.torproject.org/tor-spec/routing-relay-cells.html" target="_blank" rel="noopener">Komórki Tora</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="onion">
+        <header><span>Tor <i>/</i> usługi onion</span><small>13 <i>/</i> 22</small></header>
+        <h2>Gdzie jest wyjście przy adresie .onion?</h2>
+        <div class="scene"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>13/22 · 51–55 min · Wejście</strong>
+            <p><strong>51–52 · Wskaż klienta, usługę i punkt wprowadzający. Zapytaj, czego brakuje w porównaniu ze slajdem 10.</strong></p>
+            <p>Tym razem po prawej jest usługa z adresem kończącym się na .onion. Chciałbym dotrzeć do niej, choć nie znam publicznego adresu IP jej serwera. Jak dostarczyć wiadomość komuś, kto nie podaje adresu swojej maszyny?</p>
+            <p>Usługa, kiedy się przygotowuje, zestawia obwody do wybranych punktów wprowadzających. Publikuje w sieci Tor podpisany opis, czyli deskryptor. Klient, który zna adres onion, może uzyskać i sprawdzić opis, a z niego dowiedzieć się, którędy przekazać zaproszenie. Na rysunku wybraliśmy jeden z takich punktów. Od tej chwili pojedynczy łuk może oznaczać cały wielowęzłowy obwód.</p>
+            <details><summary>Źródła</summary><a href="https://community.torproject.org/onion-services/overview/" target="_blank" rel="noopener">Usługi onion</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>13/22 · 51–55 min · Klik 1/2</strong>
+            <p><strong>52–53:30 · Najpierw wskaż dolny łuk, potem przerywaną linię u góry. Poproś o rozdzielenie dwóch ról.</strong></p>
+            <p>Klient wybiera przekaźnik, który będzie punktem spotkania. Zestawia do niego obwód i przygotowuje losową wartość pozwalającą skojarzyć oczekujące spotkanie. Teraz trzeba jeszcze zaprosić usługę. Spójrzcie na górną drogę. Za pośrednictwem punktu wprowadzającego klient przekazuje usłudze chronioną wiadomość z informacjami potrzebnymi do spotkania.</p>
+            <p>Który element wybrała wcześniej usługa, a który klient? Usługa przygotowała punkty wprowadzające. Klient wybrał punkt spotkania. To podobne do sytuacji, w której wiadomość z miejscem spotkania przekazujemy przez sekretariat. Po rozpoczęciu rozmowy nie musimy dyktować sekretariatowi każdego zdania. Którędy spodziewacie się zobaczyć właściwe dane?</p>
+            <details><summary>Źródła</summary><a href="https://community.torproject.org/onion-services/overview/" target="_blank" rel="noopener">Usługi onion</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>13/22 · 51–55 min · Klik 2/2</strong>
+            <p><strong>53:30–55 · Obrysuj oba dolne łuki. Wskaż wygaszoną ścieżkę zaproszenia.</strong></p>
+            <p>Usługa buduje własny obwód do punktu spotkania. Ten może połączyć obie części. Klient i usługa uzgadniają ochronę komunikacji między sobą. Punkt spotkania przekazuje dane. Na schemacie nie ma odcinka od Exit do zwykłego WWW. Czy do takiego połączenia potrzebujemy adresu wyjścia, który przed chwilą widzieliśmy w logu forum? Nie ma tu takiej roli.</p>
+            <p>Wróćmy teraz do zwykłej witryny HTTPS. Robię to celowo, żebyśmy mogli obserwować, jaki adres widzi publiczny serwer. Postawmy hipotezę. Jeśli zmienię obwód, czy strona zacznie liczyć wizyty od początku?</p>
+            <p><strong>Pokaz B · 55–65 min · Przełącz na wirtualkę. Użyj własnej strony HTTPS pokazującej IP, losowe demonstracyjne cookie i licznik dla tego cookie. Bez danych osobistych. Prezentacja pozostaje poza Tor Browser. Zapisuj trzy kolumny na tablicy.</strong></p>
+            <p><strong>55–57 · Otwórz stronę w czystym profilu zwykłej przeglądarki. Odczytaj trzy wartości. Odśwież raz.</strong></p>
+            <p>Lewą kolumnę nazwę IP, środkową identyfikator, prawą licznik. Litery i liczby przepisuję z ekranu, wystarczy krótki fragment identyfikatora demonstracyjnego. To losowa etykieta naszej strony. Nie jesteśmy zalogowani. Co przewidujecie po odświeżeniu?</p>
+            <p>Sprawdźmy. Strona rozpoznała powrót. Mamy kolejny odczyt i tę samą etykietę. W następnej próbie zostawiam otwartą tę samą kartę. Która z kolumn powinna zareagować na włączenie VPN? Proszę pokazać numer kolumny na palcach.</p>
+            <p><strong>57–59 · Włącz przygotowany VPN. Odśwież tę samą stronę w tym samym profilu. Porównaj IP i cookie. Przy braku zmiany IP odnotuj wynik bez dopowiadania przyczyny.</strong></p>
+            <p>Spójrzmy najpierw na adres. Zwykle zobaczymy wyjście VPN. Teraz odczytajcie środkową kolumnę. Co dokładnie zrobiłem, żeby zmienić stan przeglądarki? Nie czyściłem danych witryny i nie zmieniałem profilu. Serwis mógł dostać ten sam identyfikator pomimo nowej trasy. Jeżeli adres nie uległ zmianie, w tej próbie brakuje potwierdzenia zmiany widocznego wyjścia. Nie będę jej zakładał.</p>
+            <p>Za chwilę uruchomię inną przeglądarkę. Spróbujcie wymienić dwie rzeczy, które zmienią się jednocześnie.</p>
+            <p><strong>59–61 · Wyłącz VPN. Przejdź do Tor Browser, otwórz tę samą stronę i widok obwodu dla witryny. Pokaż wejście, środek i wyjście.</strong></p>
+            <p>Odnajdźcie trójkę z naszej animacji. Wróćmy do kolumn. Porównujemy nową trasę i osobny profil przeglądarki. Jeśli widzimy inny identyfikator, czy możemy już powiedzieć, że to nowa trasa usunęła poprzedni? Zmieniliśmy dwie rzeczy jednocześnie. Poprzedni identyfikator może spokojnie pozostać w zwykłej przeglądarce. Potrzebujemy próby, w której profil pozostanie ten sam.</p>
+            <p><strong>61–63 · Zbierz głosy przed użyciem „New Tor Circuit for this Site” dla bieżącej witryny. Po przeładowaniu porównaj obwód i wszystkie kolumny.</strong></p>
+            <p>Kto stawia na licznik od jedynki, a kto na dalszy ciąg? Zmieniam obwód tej witryny. Zapiszmy wynik. Samo odtworzenie obwodu pozostawia dane strony w profilu. Adres wyjściowy może się zmienić, ale ten sam węzeł może też pojawić się ponownie. Zwróćcie uwagę, że nie obiecywałem trzech różnych nazw przekaźników. Gdzie spodziewaliście się względnej stałości? Przy wejściu.</p>
+            <p><strong>63–65 · Uprzedź, że „New Identity” zamknie wszystkie okna i karty Tor Browser. Użyj tylko przygotowanej sesji pokazowej. Otwórz tę samą stronę ponownie.</strong></p>
+            <p>Teraz wybieram nową tożsamość. Tor Browser czyści między innymi cookies. Strona powinna przydzielić nowy identyfikator, a nasz licznik zacząć od jedynki. Czy poprzednie zapisy zniknęły też z serwera? Program po stronie klienta wyczyścił własny stan. Zobaczmy za chwilę, jak dokładnie ten stan wędrował w żądaniach.</p>
+            <p><strong>Awaryjnie użyj dwóch czystych profili, odświeżenia i czyszczenia danych witryny. Bez sieci pokaż poniższe fikcyjne odczyty po jednym w edytorze. Localhost nie pokaże publicznego IP. Licznik w przykładzie uwzględnia pierwsze odświeżenie.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">Profil        198.51.100.10  P7  1
+Odświeżenie   198.51.100.10  P7  2
+VPN           203.0.113.20   P7  3
+Tor Browser   192.0.2.30     T4  1
+Nowy obwód    192.0.2.44     T4  2
+Tożsamość     192.0.2.51     T9  1</pre>
+            <p><strong>Wróć do prezentacji. Jedno → otwiera slajd 14.</strong></p>
+            <details><summary>Źródła</summary><a href="https://community.torproject.org/onion-services/overview/" target="_blank" rel="noopener">Usługi onion</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="cookie">
+        <header><span>HTTP <i>/</i> demonstracyjne cookie</span><small>14 <i>/</i> 22</small></header>
+        <h2>Jak serwis rozpoznaje powrót?</h2>
+        <div class="scene"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>14/22 · 65–69 min · Wejście</strong>
+            <p><strong>65–66 · Wskaż GET i pusty profil. Porównaj z tablicą.</strong></p>
+            <p>Teraz odtworzymy doświadczenie w skrócie. Pomijam dodatkowe odświeżenie przed włączeniem VPN i używam krótkich fikcyjnych identyfikatorów. Pierwsze żądanie wysyłamy z czystego profilu. Czy na tym etapie serwis znajdzie w nim swój poprzedni identyfikator? To pierwsza wizyta, więc go jeszcze nie ma.</p>
+            <p>W którym kierunku powinna teraz popłynąć wiadomość nadająca identyfikator? Wskażcie początek i koniec strzałki. Pamiętajcie, że tu oglądamy HTTP na końcach połączenia HTTPS.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a> · <a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener">HTTP cookies, RFC 6265</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>14/22 · 65–69 min · Klik 1/4</strong>
+            <p><strong>Pokaż Set-Cookie i oba wystąpienia P7. Rozróżnij licznik od identyfikatora.</strong></p>
+            <p>Serwis wybiera losową wartość. Zapisuje po swojej stronie, że P7 pojawiło się raz. W odpowiedzi HTTP przesyła nagłówek Set-Cookie. Przeglądarka, jeśli reguły na to pozwalają, zachowa tę wartość wraz z regułami jej użycia. Tu pokazuję tylko nazwę i wartość.</p>
+            <p>Czy w tym przykładzie przeglądarka dostała także informację, że ma zwiększać licznik? Popatrzcie na przesłany nagłówek. Licznik pozostaje u nas po stronie serwera. Teraz włączamy VPN.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a> · <a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener">HTTP cookies, RFC 6265</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>14/22 · 65–69 min · Klik 2/4</strong>
+            <p><strong>Wskaż odwrotny kierunek i brak słowa Set. Porównaj IP z poprzednim krokiem.</strong></p>
+            <p>Przeglądarka sprawdza, czy do tego żądania pasuje zapisane cookie. Adres witryny się nie zmienił. W odpowiednim kontekście dołącza nagłówek Cookie z P7. Zwróćcie uwagę, że do odesłania wartości nie trzeba było wpisywać loginu. Serwis odszukuje dotychczasowy rekord i podnosi licznik do dwóch.</p>
+            <p>Kto na rysunku pamiętał P7? Obie strony. Teraz pozostawiam trasę przez VPN, ale usuwam cookie w przeglądarce.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a> · <a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener">HTTP cookies, RFC 6265</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>14/22 · 65–69 min · Klik 3/4</strong>
+            <p><strong>Zatrzymaj żądanie bez cookie. Poproś o trzy prognozy.</strong></p>
+            <p>Adres wyjścia nadal kończy się dwudziestką. Jaką wartość dostanie klient? Jaki licznik pokaże strona? Co stanie się ze starym rekordem P7? Założyliśmy, że ta konkretna aplikacja używa do liczenia wyłącznie losowego cookie. Nie zgaduje tożsamości na podstawie IP.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a> · <a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener">HTTP cookies, RFC 6265</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>14/22 · 65–69 min · Klik 4/4</strong>
+            <p><strong>Wskaż P9 i licznik 1. Zapytaj, co zmieniłoby zalogowanie.</strong></p>
+            <p>Strona przydziela P9. Dla tej etykiety jest to pierwsza wizyta. Poprzedni rekord może nadal istnieć po stronie serwera. Gdyby teraz ktoś zalogował się na swoje dotychczasowe konto, pojawiłoby się kolejne możliwe powiązanie. Sprawdźmy, jak wyglądałoby to w dzienniku aplikacji.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a> · <a href="https://www.rfc-editor.org/rfc/rfc6265.html" target="_blank" rel="noopener">HTTP cookies, RFC 6265</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="visits">
+        <header><span>Wizyty w serwisie <i>/</i> osobny przykład fikcyjny</span><small>15 <i>/</i> 22</small></header>
+        <h2>Czy to ta sama sesja? Czy to ta sama osoba?</h2>
+        <table class="visits-table" aria-label="Trzy wizyty w serwisie">
+          <colgroup><col style="width:200px"><col style="width:540px"><col style="width:280px"><col style="width:220px"></colgroup>
+          <thead><tr><th scope="col">Wizyta</th><th scope="col">IP widoczne w serwisie</th><th scope="col" class="fragment" data-fragment-index="0">Sesja</th><th scope="col" class="fragment" data-fragment-index="1">Konto</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>198.51.100.10</td><td class="session fragment match" data-fragment-index="0">S7<svg class="brace" aria-hidden="true" viewBox="0 0 30 100" preserveAspectRatio="none"><path d="M2 1 Q15 1 15 13 V38 Q15 50 28 50 Q15 50 15 62 V87 Q15 99 2 99"/></svg></td><td class="account fragment" data-fragment-index="1">K2</td></tr>
+            <tr><td>2</td><td>203.0.113.20</td><td class="session fragment match" data-fragment-index="0">S7</td><td class="account fragment" data-fragment-index="1">K2</td></tr>
+            <tr><td>3</td><td>203.0.113.20</td><td class="session fragment" data-fragment-index="0">S9</td><td class="account fragment" data-fragment-index="1">K2</td></tr>
+          </tbody>
+        </table>
+        <aside class="notes">
+          <div data-cue="0"><strong>15/22 · 69–73 min · Wejście</strong>
+            <p><strong>69–70 · To niezależny przykład. Poproś o wybór pary wizyt i uzasadnienie jednym polem.</strong></p>
+            <p>Mamy trzy wizyty. Na razie znacie tylko adres widziany przez serwis. Które dwie wizyty najchętniej połączylibyście ze sobą? Pokażcie numery. Najbardziej rzuca się w oczy powtórzenie adresu w drugim i trzecim wierszu. Co mogłoby je wyjaśnić? Jeden użytkownik, wspólne wyjście VPN, wspólne łącze. Pamiętacie, jak wiele urządzeń może schować się za jednym adresem.</p>
+            <p>Gdybym zamiast tego powiedział, że pierwsze dwie wizyty należą do tej samej sesji, co musielibyście zobaczyć, żeby mi uwierzyć?</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>15/22 · 69–73 min · Klik 1/2</strong>
+            <p><strong>70–71:30 · Wskaż klamrę S7, potem S9.</strong></p>
+            <p>Aplikacja rozpoznała w pierwszych dwóch wierszach tę samą sesję. IP się zmieniło. To pasuje do eksperymentu, który wykonaliśmy. W trzecim wierszu adres pozostał ten sam co w drugim, a aplikacja odnotowała sesję S9. W naszym ćwiczeniu skróty oznaczają jednoznaczne identyfikatory.</p>
+            <p>Czy S9 wymaga drugiego człowieka? Mogę otworzyć na własnym komputerze dwa różne profile. Każdy może mieć odrębne dane serwisu. Pamiętajcie też o różnicy między wartością przenoszoną w cookie a sesją. W prostym modelu wartość służy do odszukania stanu, który serwer przechowuje u siebie. Nie każde cookie oznacza sesję użytkownika. Nasz licznik był tylko demonstracją mechanizmu.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>15/22 · 69–73 min · Klik 2/2</strong>
+            <p><strong>71:30–73 · Odczytaj wspólne konto. Poproś o dwa scenariusze zgodne z całą tabelą.</strong></p>
+            <p>We wszystkich trzech przypadkach serwis przypisał sesję do konta K2. Jeden scenariusz to osoba, która zmieniła trasę, a potem zalogowała się w drugim profilu. Drugi to współdzielone konto i dwie osoby. Oba pasują do tabeli.</p>
+            <p>A gdybym dodał, że oba komputery mają ten sam język, rozdzielczość i wersję przeglądarki? Rozejrzyjcie się po pracowni. Jak wiele stanowisk może mieć identyczną konfigurację? Próba rozpoznawania przeglądarki po zestawie cech to fingerprinting. Tor Browser stara się ograniczać różnice, które można w ten sposób wykorzystać. Taki zestaw cech trzeba oceniać w kontekście populacji. Wróćmy do wiadomości 417. Dostaliśmy drugi dziennik, tym razem z sieci uczelni.</p>
+            <details><summary>Źródła</summary><a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://support.torproject.org/tor-browser/features/fingerprinting-protections/" target="_blank" rel="noopener">Fingerprinting</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="clocks">
+        <header><span>Sprawa 001 <i>/</i> 16 grudnia <i>/</i> dane fikcyjne</span><small>16 <i>/</i> 22</small></header>
+        <h2>Czy te dwa zdarzenia były równoczesne?</h2>
+        <div class="scene"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>16/22 · 73–79 min · Wejście</strong>
+            <p><strong>73–74:30 · Wskaż opisy osi i datę. Daj 30 sekund na zapisanie obu godzin w UTC.</strong></p>
+            <p>Na górze jest serwis z publikacją naszej wiadomości. Na dole urządzenie w sieci uczelni zarejestrowało połączenie z bramą VPN. Oba zdarzenia dotyczą 16 grudnia tego samego roku. Zanim zaczniecie liczyć, przeczytajcie, co oznacza znacznik na każdej osi. Jeden dotyczy działania aplikacji. Drugi pochodzi z obserwacji ruchu sieciowego.</p>
+            <p>Mam dwie propozycje od zespołu. Pierwsza mówi, że zdarzenia dzieli ponad godzina. Druga, że niemal się pokrywają. Nie głosujcie jeszcze. Zapiszcie na kartce obie godziny w jednej strefie i obliczcie różnicę. Który podpis wymaga przeliczenia?</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>16/22 · 73–79 min · Klik 1/3</strong>
+            <p><strong>74:30–76 · Pokaż sześć działek i poproś o odczytanie kolejności.</strong></p>
+            <p>CET to w tym przykładzie UTC plus jedna godzina. Od trzynastej odejmuję godzinę, zostają dwunasta cztery i czternaście sekund. Publikacja nastąpiła według górnego zegara o dwunastej cztery i osiem sekund. Różnica wynosi sześć sekund. Na razie znacznik sieciowy jest późniejszy.</p>
+            <p>Czy mogę powiedzieć, że zegar sieciowy spieszył się dokładnie o sześć sekund, ponieważ wtedy dane dobrze by do siebie pasowały? To byłoby wbudowanie naszego oczekiwania w wynik. Jaki pomiar przekonałby was, że urządzenie rzeczywiście się spieszyło? Poszukajmy niezależnego punktu odniesienia, najlepiej z czasu bliskiego zdarzeniu. Kto chciałby wyjaśnić, dlaczego pomiar zrobiony miesiąc później byłby mniej użyteczny?</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>16/22 · 73–79 min · Klik 2/3</strong>
+            <p><strong>76–77:30 · Odczytaj informację u dołu. Pokaż oryginał zachowany pod osią.</strong></p>
+            <p>Teraz dostajemy wynik osobnego porównania rejestratora z wiarygodnym zegarem UTC. Przyjmujemy, że pomiar odnosi się do badanego okresu i że górny zegar jest wiarygodny. Rejestrator spieszył się o sześć sekund. Który znak wybieramy? Odejmujemy sześć. Zapis źródłowy zostawiam obok, żeby ktoś inny mógł powtórzyć obliczenie.</p>
+            <p>Znaczniki się pokryły z dokładnością pokazaną na ekranie. Jakie zdanie wolno teraz napisać? Zdarzenia są zgodne czasowo w granicach naszego pomiaru. Wciąż nie wiemy, czy połączenie z bramą przenosiło właśnie to żądanie. Nawet przy wspólnym zegarze transmisja i zapis po stronie aplikacji mogą nastąpić w różnych chwilach.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>16/22 · 73–79 min · Klik 3/3</strong>
+            <p><strong>77:30–79 · Pokaż białe punkty. Poproś o jedną informację pozwalającą rozróżnić kandydatów.</strong></p>
+            <p>Dostaliśmy pełniejszy fragment logu. W pobliżu są dwa inne połączenia. Jak zmieniłaby się lista kandydatów, gdyby niepewność pomiaru obejmowała sekundę w każdą stronę? Sprawdźcie, ile kropek mieści się wtedy w przedziale. Czy któraś z nich ma numer wiadomości albo identyfikator sesji aplikacji?</p>
+            <p>Możemy szukać bardziej szczegółowego powiązania, na przykład zapisu aplikacji o konkretnej sesji. Na razie administrator przekazał nam jeszcze załącznik. Za chwilę zobaczymy w nim pole, które wygląda na wyjątkowo pomocne, bo wprost nazywa się „autor”.</p>
+            <p><strong>Pokaz C · 79–85 min · Przejdź na wirtualkę do katalogu z fikcyjnymi PDF-ami. Potrzebujesz pdfinfo z pakietu poppler-utils. Wyczyść widok terminala. Na razie pokaż tylko pierwsze polecenie.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">pdfinfo zalacznik.pdf | grep -E &#x27;^(Title|Author|Creator|Producer):&#x27;</pre>
+            <p>Spójrzmy na tytuł i autora. Tytuł brzmi „Raport 417”. W polu autora widzimy „Pracownia 204”. Pozostałe pola, jeśli występują, mogą opisywać program, w którym przygotowano dokument, i narzędzie, które wytworzyło PDF. Co właściwie potwierdza wiersz Author? Spróbujcie napisać jedno zdanie, które będzie zgodne z tym, co odczytaliśmy.</p>
+            <p><strong>80–82 · Zostaw odczyt. W parach daj 45 sekund na dwa różne wyjaśnienia. Zbierz odpowiedzi przed pokazaniem wzoru.</strong></p>
+            <p>Kto z was chciałby teraz sprawdzić, kto był w sali 204? Co musielibyśmy założyć, żeby właśnie tę salę uznać za miejsce powstania dokumentu? Czy ktokolwiek z was widział kiedyś w ustawieniach edytora nazwę firmy, uczelni albo osoby, która instalowała program?</p>
+            <p>Spróbujmy przewidzieć wynik dla pliku, który dostała cała grupa jeszcze przed rozpoczęciem pracy. Jeśli wartość pochodzi z szablonu, czego spodziewamy się w polu Author? A co powinno być inne, jeżeli ktoś faktycznie przygotował nowy raport?</p>
+            <p><strong>82–84 · Pokaż drugi wynik pod pierwszym, pozostawiając widoczne oba tytuły i oba pola Author.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">pdfinfo wzor.pdf | grep -E &#x27;^(Title|Author|Creator|Producer):&#x27;</pre>
+            <p>Teraz tytuł to „Wzór raportu”. W polu autora znowu mamy „Pracownia 204”. Przeczytajmy oba wyniki jak dwie osobne obserwacje. Tytuły się różnią. Autor jest wpisany tak samo. Czy ktoś, kto pracował w domu na kopii tego wzoru, mógł uzyskać taki sam wynik? Tak, jeśli program zachował właściwości dokumentu. Czy to już dowodzi, że dokładnie tak powstał nasz załącznik? Do tego potrzebowalibyśmy historii zmian albo dodatkowych materiałów.</p>
+            <p><strong>Awaryjnie pokaż w edytorze po jednym odczycie. Zaznacz, że to dane fikcyjne.</strong></p>
+        <pre style="white-space:pre-wrap;overflow-wrap:anywhere">Title: Raport 417
+Author: Pracownia 204
+Title: Wzór raportu
+Author: Pracownia 204</pre>
+            <p><strong>84–85 · Wskaż zgodność pola i poproś o poprawienie zdania sprzed trzech minut.</strong></p>
+            <p>Oddzielmy teraz trzy role. Kto ustawił właściwości dokumentu, kto napisał jego treść i kto przesłał załącznik? Mogły to być trzy różne osoby. Zachowajcie swoje poprawione zdanie. Wrócimy do niego na końcu.</p>
+            <p><strong>Wróć do prezentacji. Jedno → otwiera slajd 17.</strong></p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="pdf">
+        <div class="before-cut pdf-view">
+  <header><span>Sprawa 001 <i>/</i> dane fikcyjne</span><small>17 <i>/</i> 22</small></header>
+          <h2>Czy autor pliku pracował w sali 204?</h2>
+          <div class="scene"></div>
+        </div>
+        <div class="fragment cut forum" data-fragment-index="1">
+          <header><span>Z akt <i>/</i> Ross Ulbricht i Silk Road</span><small>17 <i>/</i> 22</small></header>
+          <h2>Ile mówi powtórzony pseudonim?</h2>
+          <div class="scene"></div>
+          <footer>Streszczenie <i>/</i> WIRED, 2013. United States v. Ulbricht, sąd apelacyjny, 2017.</footer>
+        </div>
+        <aside class="notes">
+          <div data-cue="0"><strong>17/22 · 85–89 min · Wejście</strong>
+            <p><strong>85–86 · Wskaż oba pliki. Poproś o odczytanie dwóch różnych zdań z ćwiczenia.</strong></p>
+            <p>Po lewej wzór dostępny dla całej grupy, po prawej raport. Jak brzmiała wasza pierwsza odpowiedź, zanim zobaczyliście drugi dokument? Jak brzmi teraz? Dobre zdanie mogłoby wyglądać tak. W załączniku i we wzorze pole autora ma tę samą wartość. Źródło tej wartości w załączniku pozostaje do ustalenia.</p>
+            <details><summary>Źródła</summary><a href="https://www.wired.com/story/silk-road-guide/" target="_blank" rel="noopener">WIRED (2013)</a> · <a href="https://law.justia.com/cases/federal/appellate-courts/ca2/15-1815/15-1815-2017-05-31.html" target="_blank" rel="noopener">US v. Ulbricht (2017)</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>17/22 · 85–89 min · Klik 1/4</strong>
+            <p><strong>Wskaż pytajnik nad strzałką.</strong></p>
+            <p>Strzałka przedstawia możliwość skopiowania właściwości. Zgodność pól może mieć wspólne źródło. Gdy policzę ją jako dwa niezależne potwierdzenia obecności autora w pracowni, przecenię siłę tej informacji. Co się stanie, jeżeli zamiast nazwy pracowni dwukrotnie zobaczymy rzadki pseudonim?</p>
+            <details><summary>Źródła</summary><a href="https://www.wired.com/story/silk-road-guide/" target="_blank" rel="noopener">WIRED (2013)</a> · <a href="https://law.justia.com/cases/federal/appellate-courts/ca2/15-1815/15-1815-2017-05-31.html" target="_blank" rel="noopener">US v. Ulbricht (2017)</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>17/22 · 85–89 min · Klik 2/4</strong>
+            <p><strong>86–87 · Przejdź do rzeczywistej sprawy Silk Road. Wskaż pierwszy wpis na górnej osi.</strong></p>
+            <p>Zostawiamy pliki z naszego ćwiczenia. Ten ekran streszcza dwa rodzaje materiału ze sprawy Rossa Ulbrichta. Zaczynam od publicznego tropu opisanego przez WIRED. Przy wpisie o Silk Road pojawia się pseudonim altoid. Zapiszcie go w pamięci. Teraz pojawia się kolejne ogłoszenie. Po czym próbowalibyście ustalić, czy warto je porównać z pierwszym wpisem?</p>
+            <details><summary>Źródła</summary><a href="https://www.wired.com/story/silk-road-guide/" target="_blank" rel="noopener">WIRED (2013)</a> · <a href="https://law.justia.com/cases/federal/appellate-courts/ca2/15-1815/15-1815-2017-05-31.html" target="_blank" rel="noopener">US v. Ulbricht (2017)</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>17/22 · 85–89 min · Klik 3/4</strong>
+            <p><strong>87–88 · Wskaż podkreślenia i opis adresu e-mail.</strong></p>
+            <p>Mamy drugi raz altoid. Przy późniejszym ogłoszeniu pojawił się adres poczty powiązany z Ulbrichtem. To daje konkretny kierunek sprawdzania. Czy osoba, która przeczytała poprzedni wpis, mogła skopiować widoczny podpis? Czy wiemy z samego napisu, że w obu miejscach sprawdzono uprawnienie do tego samego konta?</p>
+            <p>Jeżeli odpowiedź brzmi „nie wiemy”, to jakiego rodzaju dodatkowego materiału byście szukali? Pomyślcie o informacji, której zwykły czytelnik forum nie poznałby z samej strony.</p>
+            <details><summary>Źródła</summary><a href="https://www.wired.com/story/silk-road-guide/" target="_blank" rel="noopener">WIRED (2013)</a> · <a href="https://law.justia.com/cases/federal/appellate-courts/ca2/15-1815/15-1815-2017-05-31.html" target="_blank" rel="noopener">US v. Ulbricht (2017)</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>17/22 · 85–89 min · Klik 4/4</strong>
+            <p><strong>88–89 · Przenieś uwagę na dolną oś. Rozdziel relację prasową od orzeczenia.</strong></p>
+            <p>Sąd apelacyjny omawiał między innymi zestawienie rozmowy DPR o podróży z planem podróży w poczcie Ulbrichta. DPR to Dread Pirate Roberts, pseudonim administratora. Tutaj mamy już konkretną treść z materiału na urządzeniu i informację z konta pocztowego.</p>
+            <p>Czy sama zbieżność jednego planu podróży wystarczyłaby do rozstrzygnięcia całej sprawy? Sąd dysponował szerszym materiałem. Dla nas ważna jest różnica między powtórzonym publicznym podpisem a porównaniem informacji pochodzących z różnych miejsc. Za chwilę zobaczymy przykład, w którym samo powiązanie dwóch zapisów da się odczytać z bardzo dużą precyzją, a pytanie o człowieka dalej pozostanie otwarte.</p>
+            <details><summary>Źródła</summary><a href="https://www.wired.com/story/silk-road-guide/" target="_blank" rel="noopener">WIRED (2013)</a> · <a href="https://law.justia.com/cases/federal/appellate-courts/ca2/15-1815/15-1815-2017-05-31.html" target="_blank" rel="noopener">US v. Ulbricht (2017)</a> · <a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="bitcoin">
+        <header><span>Bitcoin <i>/</i> dane fikcyjne</span><small>18 <i>/</i> 22</small></header>
+        <h2>Jak powiązać dwie transakcje?</h2>
+        <div class="scene"></div>
+        <aside class="notes">
+          <div data-cue="0"><strong>18/22 · 89–94 min · Wejście</strong>
+            <p><strong>89–90 · To fikcyjne transakcje. Wskaż litery A i B, następnie indeksy 0 i 1. Daj 20 sekund na wybór kwoty.</strong></p>
+            <p>Weźmy dwie transakcje w sieci Bitcoin. Zastąpiłem ich długie identyfikatory literami A i B. Kwoty są w satoshi. Jeden bitcoin to sto milionów satoshi. W tym ćwiczeniu nie potrzebujemy kursu ani wartości w złotych.</p>
+            <p>Transakcja A utworzyła dwa wyjścia. Każde określa kwotę i warunki, które trzeba spełnić, żeby później wydać tę wartość. Dopóki takie wyjście pozostaje niewydane, spotkacie się ze skrótem UTXO. W transakcji B widzimy jedno wejście. Przeczytajcie A, dwukropek, jeden. Którą kwotę wydaje B? Najpierw każdy wybiera sam.</p>
+            <details><summary>Źródła</summary><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Wejścia i wyjścia transakcji BTC</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>18/22 · 89–94 min · Klik 1/4</strong>
+            <p><strong>90–91 · Prześledź odwołanie od wejścia B wstecz do A, następnie strzałkę w przód.</strong></p>
+            <p>Numerujemy od zera. Wyjście numer jeden jest drugie na liście. Ma 60 tysięcy satoshi. Wejście wskazuje konkretną wcześniejszą transakcję i numer jej wyjścia. Dlatego możemy narysować ciągłą linię. Nie musieliśmy zgadywać na podstawie podobnej kwoty, tej samej godziny ani powtórzonej nazwy.</p>
+            <p>Czy pierwsze wyjście, 40 tysięcy, też zostało wykorzystane przez B? Nie. Nie widzimy takiego odwołania. Żeby określić jego dalszy los, musielibyśmy sprawdzić inne transakcje.</p>
+            <details><summary>Źródła</summary><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Wejścia i wyjścia transakcji BTC</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>18/22 · 89–94 min · Klik 2/4</strong>
+            <p><strong>91–92 · Pokaż nowe wyjścia. Daj 20 sekund na rachunek i zapytaj, które wyjście jest resztą.</strong></p>
+            <p>Transakcja B wydaje całe wskazane wyjście i tworzy dwa nowe. Jedno o wartości 45 tysięcy, drugie 14 tysięcy. Dodajcie je do siebie. Czy zgadza się z wejściem? Ile brakuje? Jeśli ktoś chce powiedzieć, że mniejsza kwota to reszta, poproszę za chwilę o uzasadnienie.</p>
+            <details><summary>Źródła</summary><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Wejścia i wyjścia transakcji BTC</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>18/22 · 89–94 min · Klik 3/4</strong>
+            <p><strong>92–93 · Wskaż równanie, potem wróć do obu kwot.</strong></p>
+            <p>Mamy 59 tysięcy na wyjściach i 60 tysięcy na wejściu. Tysiąc satoshi to opłata transakcyjna. W tym przykładzie obliczyliśmy ją z różnicy. A co z resztą? Mogłem płacić 45 tysięcy i zachować 14. Mogłem płacić 14 i zachować 45. Oba nowe wyjścia mogły też być płatnościami do różnych odbiorców. Te liczby nie wybierają za nas właściwej interpretacji.</p>
+            <p>Spójrzcie teraz na cały rysunek i znajdźcie nazwisko. W którym polu mielibyśmy go szukać?</p>
+            <details><summary>Źródła</summary><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Wejścia i wyjścia transakcji BTC</a></details>
+          </div>
+          <div data-cue="4" hidden><strong>18/22 · 89–94 min · Klik 4/4</strong>
+            <p><strong>93–94 · Prześledź przerywaną linię od 45 000 do konta Z3.</strong></p>
+            <p>Dostaliśmy osobną ewidencję fikcyjnej usługi. Według niej wpłatę zaksięgowano na koncie Z3. Ta relacja ma inne źródło niż odwołanie między transakcjami. Dlatego zmieniłem linię na przerywaną. Czy ustaliliśmy, kto zlecił płatność? Ustaliliśmy, któremu kontu usługa przypisała wpłatę. Osobę przy urządzeniu musielibyśmy ustalić osobno.</p>
+            <p>Teraz usuwam fikcyjne kwoty i konto Z3. W następnej sprawie będziemy liczyć transakcje, a nie dodawać ich wartości.</p>
+            <details><summary>Źródła</summary><a href="https://developer.bitcoin.org/devguide/transactions.html" target="_blank" rel="noopener">Wejścia i wyjścia transakcji BTC</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="study-4">
+        <header><span>Dream Market <i>/</i> Bitcoin</span><small>19 <i>/</i> 22</small></header>
+        <h2>W którym miejscu pojawia się nazwisko?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-4">
+            <desc id="sample-4">W którym miejscu pojawia się nazwisko?</desc>
+            <text x="275" y="311" class="sub" text-anchor="middle">Profil na forum</text>
+            <text x="275" y="391" class="mono big" text-anchor="middle">OxyMonster</text>
+            <path d="M275 420V521" class="trace guide" marker-end="url(#bluehead)"/>
+            <text x="275" y="586" class="name" text-anchor="middle">Adres napiwków</text>
+            <g class="fragment transfers" data-fragment-index="0">
+              <path d="M453 575H603" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="800" y="311" class="sub" text-anchor="middle">Transakcje wychodzące</text>
+              <circle class="transfer linked" cx="671" cy="399" r="19"/>
+              <circle class="transfer linked" cx="736" cy="399" r="19"/>
+              <circle class="transfer linked" cx="801" cy="399" r="19"/>
+              <circle class="transfer linked" cx="866" cy="399" r="19"/>
+              <circle class="transfer linked" cx="931" cy="399" r="19"/>
+              <circle class="transfer linked" cx="671" cy="464" r="19"/>
+              <circle class="transfer linked" cx="736" cy="464" r="19"/>
+              <circle class="transfer linked" cx="801" cy="464" r="19"/>
+              <circle class="transfer linked" cx="866" cy="464" r="19"/>
+              <circle class="transfer linked" cx="931" cy="464" r="19"/>
+              <circle class="transfer linked" cx="671" cy="529" r="19"/>
+              <circle class="transfer linked" cx="736" cy="529" r="19"/>
+              <circle class="transfer linked" cx="801" cy="529" r="19"/>
+              <circle class="transfer linked" cx="866" cy="529" r="19"/>
+              <circle class="transfer linked" cx="931" cy="529" r="19"/>
+              <circle class="transfer" cx="671" cy="613" r="19"/>
+              <circle class="transfer" cx="736" cy="613" r="19"/>
+              <text x="800" y="704" class="mono" text-anchor="middle">17 transakcji</text>
+            </g>
+            <g class="fragment attributed" data-fragment-index="1">
+              <path d="M986 463H1113" class="trace amber-trace growing" marker-end="url(#goldhead)"/>
+              <text x="1328" y="396" class="sub" text-anchor="middle">Portfele</text>
+              <text x="1328" y="476" class="mono big amber" text-anchor="middle">LocalBitcoins</text>
+              <text x="800" y="704" class="mono amber big" text-anchor="middle">15 z 17</text>
+              <rect x="630" y="357" width="342" height="214" rx="28" class="outline"/>
+            </g>
+            <g class="fragment person" data-fragment-index="2">
+              <path d="M1328 510V534M1328 587V644" class="trace guide" marker-end="url(#bluehead)"/>
+              <text x="1328" y="704" class="name" text-anchor="middle">Gal Vallerius</text>
+              <text x="1328" y="571" class="sub" text-anchor="middle">Dane spoza łańcucha</text>
+              <text x="800" y="794" class="body" text-anchor="middle">Dodatkowy ślad pochodził z porównania stylu wpisów.</text>
+            </g>
+            <text x="800" y="854" class="source sub" text-anchor="middle">Streszczenie  /  US v. Vallerius, dok. 37, s. 3  ·  BleepingComputer, 2018, pkt 40–41</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          <div data-cue="0"><strong>19/22 · 94–99 min · Wejście</strong>
+            <p><strong>94–95 · Wskaż nazwę profilu. Zadaj pytanie i zostaw chwilę na odpowiedzi.</strong></p>
+            <p>Załóżmy, że Tor doskonale spełnił swoje zadanie. Nikt nie odtworzył trasy od mojego komputera do serwisu. Czy mimo to ktoś może powiązać moją aktywność z nazwiskiem? Wróćmy do rozróżnienia między drogą przesyłania danych a informacjami, które sami publikujemy.</p>
+            <p>W sprawie Dream Market użytkownik występujący jako OxyMonster podał adres Bitcoin do wpłat napiwków. Z którego źródła wiemy, że akurat ten pseudonim był związany z adresem? Z profilu na forum. Spójrzcie na pierwszą przerywaną linię. Samo odczytanie transakcji nie podałoby nam podpisu z profilu.</p>
+            <details><summary>Źródła</summary><a href="https://images.law.com/contrib/content/uploads/documents/392/19380/vallerius-deny.pdf#page=3" target="_blank" rel="noopener">US v. Vallerius, dok. 37, s. 3</a> · <a href="https://www.bleepingcomputer.com/news/legal/dark-web-drug-vendor-pleads-guilty-after-feds-traced-his-bitcoin-transactions/" target="_blank" rel="noopener">BleepingComputer, przytoczone pkt 40–41</a> · <a href="https://www.justice.gov/usao/page/file/1106771/dl#page=107" target="_blank" rel="noopener">Opracowanie Departamentu Sprawiedliwości USA</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>19/22 · 94–99 min · Klik 1/3</strong>
+            <p><strong>95–96 · Pokaż 17 punktów. Poproś o określenie jednostki i kierunku.</strong></p>
+            <p>Każdy punkt oznacza jedną z siedemnastu analizowanych transakcji wychodzących z adresu przeznaczonego na napiwki. Dlaczego podkreślam kierunek? Pytanie dotyczy tego, dokąd później przemieszczały się środki. Siedemnaście punktów nie oznacza siedemnastu darczyńców. Układ punktów także nie koduje kwot ani czasu.</p>
+            <p>Przypomnijcie sobie odwołanie A do wyjścia numer jeden. Powiązania między transakcjami pozostają publicznie sprawdzalne. Na którym etapie będziemy musieli skorzystać z dodatkowej wiedzy o tym, do kogo należą poszczególne portfele?</p>
+            <details><summary>Źródła</summary><a href="https://images.law.com/contrib/content/uploads/documents/392/19380/vallerius-deny.pdf#page=3" target="_blank" rel="noopener">US v. Vallerius, dok. 37, s. 3</a> · <a href="https://www.bleepingcomputer.com/news/legal/dark-web-drug-vendor-pleads-guilty-after-feds-traced-his-bitcoin-transactions/" target="_blank" rel="noopener">BleepingComputer, przytoczone pkt 40–41</a> · <a href="https://www.justice.gov/usao/page/file/1106771/dl#page=107" target="_blank" rel="noopener">Opracowanie Departamentu Sprawiedliwości USA</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>19/22 · 94–99 min · Klik 2/3</strong>
+            <p><strong>96–97:30 · Obrysuj trzy rzędy po pięć. Zatrzymaj się przed nazwiskiem i zbierz dwa wnioski.</strong></p>
+            <p>Według śledczych piętnaście z siedemnastu transakcji wychodzących prowadziło do portfeli w serwisie LocalBitcoins. To ustalenie opisane w materiałach sprawy. Sama nazwa serwisu też wymaga przypisania adresów do usługi. Nie odczytaliśmy jej z pola przeznaczonego na nazwę przedsiębiorstwa w transakcji.</p>
+            <p>Czy wiemy, że przesłano tam piętnaście siedemnastych całej wartości? Mogły to być zupełnie różne kwoty. Co z dwoma pozostałymi punktami? Z tego zestawienia nie wyciągamy o nich dalszych wniosków.</p>
+            <p>Teraz sformułujcie dwa zdania. Pierwsze o kierunku przepływu środków, drugie o tym, czego potrzeba do wskazania człowieka. Które zdanie moglibyście napisać, mając wyłącznie publiczny zapis transakcji?</p>
+            <details><summary>Źródła</summary><a href="https://images.law.com/contrib/content/uploads/documents/392/19380/vallerius-deny.pdf#page=3" target="_blank" rel="noopener">US v. Vallerius, dok. 37, s. 3</a> · <a href="https://www.bleepingcomputer.com/news/legal/dark-web-drug-vendor-pleads-guilty-after-feds-traced-his-bitcoin-transactions/" target="_blank" rel="noopener">BleepingComputer, przytoczone pkt 40–41</a> · <a href="https://www.justice.gov/usao/page/file/1106771/dl#page=107" target="_blank" rel="noopener">Opracowanie Departamentu Sprawiedliwości USA</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>19/22 · 94–99 min · Klik 3/3</strong>
+            <p><strong>97:30–99 · Wskaż ostatnią przerywaną linię i dopiero teraz przeczytaj nazwisko.</strong></p>
+            <p>W materiałach sprawy śledczy powiązali te portfele z Galem Valleriusem. Dokument sądowy opisuje też porównanie stylu i składni wpisów OxyMonster z publikacjami Valleriusa w mediach społecznościowych. To kolejne źródło informacji. Nie będę dopowiadał, jakimi konkretnie procedurami serwis zweryfikował dane, bo pokazane materiały nie są do tego potrzebne.</p>
+            <p>Zróbmy jeszcze jeden test. Gdybym wkleił w swoim profilu adres do wpłat należący do uczelnianego koła, czy osoba dysponująca jego środkami automatycznie stałaby się autorem moich wypowiedzi? Musielibyśmy osobno sprawdzić, kto kontrolował profil i jak był wykorzystywany adres.</p>
+            <p>To jest odpowiedź na pytanie o Tor. Zmiana trasy nie zmienia opublikowanych zależności między transakcjami. W następnej sprawie zobaczymy odwrotną trudność. Będziemy wiedzieć o użyciu Tora w konkretnej sieci, ale zabraknie nam bezpośredniej relacji z wiadomością.</p>
+            <details><summary>Źródła</summary><a href="https://images.law.com/contrib/content/uploads/documents/392/19380/vallerius-deny.pdf#page=3" target="_blank" rel="noopener">US v. Vallerius, dok. 37, s. 3</a> · <a href="https://www.bleepingcomputer.com/news/legal/dark-web-drug-vendor-pleads-guilty-after-feds-traced-his-bitcoin-transactions/" target="_blank" rel="noopener">BleepingComputer, przytoczone pkt 40–41</a> · <a href="https://www.justice.gov/usao/page/file/1106771/dl#page=107" target="_blank" rel="noopener">Opracowanie Departamentu Sprawiedliwości USA</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="harvard">
+        <header><span>Z akt <i>/</i> Harvard <i>/</i> 16 grudnia 2013 r.</span><small>20 <i>/</i> 22</small></header>
+        <h2>Kto wysłał wiadomości, które uczelnia odebrała około 8:30?</h2>
+        <div class="scene"></div>
+        <footer>Streszczenie <i>/</i> United States v. Kim, oświadczenie Thomasa M. Daltona, pkt 5 i 8–12.</footer>
+        <aside class="notes">
+          <div data-cue="0"><strong>20/22 · 99–105 min · Wejście</strong>
+            <p><strong>99–101 · Wskaż kreskowany przedział i pojedynczy znacznik. Daj 30 sekund na zapisanie tego, czego o czasie nie wiadomo.</strong></p>
+            <p>Jest 16 grudnia 2013 roku. Harvard otrzymuje około ósmej trzydzieści wiadomości e-mail z groźbami. Na osi zaznaczyłem moment odbioru. Jak precyzyjnie możemy go opisać? Zauważcie słowo „około”. Nie mamy podstaw, żeby automatycznie zamieniać je na ósmą trzydzieści i zero sekund. Chwila odbioru też może być inna niż chwila wysłania.</p>
+            <p>Przyjrzyjcie się kreskowanemu fragmentowi. Dokument opisuje użycie Tora w godzinach poprzedzających odbiór wiadomości. Ten prostokąt oznacza zakres naszej niewiedzy o dokładnym czasie. Jeżeli narysowałbym tam ciągłą linię sesji, co bym zasugerował? Że znam chwilę rozpoczęcia, zakończenia i czas trwania. Tego nie ustaliliśmy.</p>
+            <p>Zapiszcie po jednej rzeczy, której brakuje wam do powiązania obu informacji. Za moment dołożymy nazwę usługi i nazwisko.</p>
+            <details><summary>Źródła</summary><a href="https://assets1.cbsnewsstatic.com/i/cbslocal/wp-content/uploads/sites/3859903/2013/12/kim-1.pdf" target="_blank" rel="noopener">US v. Kim, pkt 5 i 8–12 (PDF)</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>20/22 · 99–105 min · Klik 1/2</strong>
+            <p><strong>101–103:30 · Przeczytaj dwa zdania. W parach daj minutę na napisanie opinii. Zbierz dwie przed kolejnym kliknięciem.</strong></p>
+            <p>Zgodnie z oświadczeniem agenta nadawca skorzystał z Guerrilla Mail za pośrednictwem Tora. Eldo Kim korzystał z Tora w uczelnianym Wi-Fi w godzinach poprzedzających odbiór. Proszę teraz o opinię ograniczoną do tych dwóch zdań. Jedna osoba w parze pisze wniosek, druga sprawdza każde słowo pod kątem tego, czy jest na ekranie informacja, która je uzasadnia.</p>
+            <p>Czy ktoś napisał, że był jedynym użytkownikiem Tora na uczelni? Pokażcie źródło tego „jedynym”. Dokument nie daje nam takiej informacji. Czy mamy zapis, że uczelnia odtworzyła trasę konkretnej wiadomości od komputera do serwisu? Tego również tu nie ma.</p>
+            <p>Co możemy powiedzieć? Obserwacja daje powód do sprawdzenia hipotezy. Możliwe jest też, że ktoś używał Tora do innej czynności. Zostawcie swoje zdanie bez zmian. Za chwilę dostaniecie informację innego rodzaju.</p>
+            <details><summary>Źródła</summary><a href="https://assets1.cbsnewsstatic.com/i/cbslocal/wp-content/uploads/sites/3859903/2013/12/kim-1.pdf" target="_blank" rel="noopener">US v. Kim, pkt 5 i 8–12 (PDF)</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>20/22 · 99–105 min · Klik 2/2</strong>
+            <p><strong>103:30–105 · Wskaż zdanie na dole. Poproś o ponowne przeczytanie pierwotnej opinii.</strong></p>
+            <p>Według oświadczenia agenta wieczorem Kim przyznał się do autorstwa wiadomości. W dokumencie opisano też motyw związany z chęcią uniknięcia egzaminu o dziewiątej. Który element właśnie zmienił waszą ocenę? Informacja o przyznaniu się. Co zmieniło się w samych danych z poranka? Ani jedna godzina i ani jeden zapis sieciowy.</p>
+            <p>To, że później poznaliśmy zakończenie, nie zwiększa precyzji wcześniejszego pomiaru. Za chwilę wrócimy do naszego forum. Tym razem żadnego dodatkowego przyznania się nie będzie. Dostaniecie dziennik i będziecie musieli sami zdecydować, pod czym jesteście gotowi się podpisać.</p>
+            <details><summary>Źródła</summary><a href="https://assets1.cbsnewsstatic.com/i/cbslocal/wp-content/uploads/sites/3859903/2013/12/kim-1.pdf" target="_blank" rel="noopener">US v. Kim, pkt 5 i 8–12 (PDF)</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="case">
+        <header><span>Sprawa 001 <i>/</i> dziennik aplikacji <i>/</i> 16 grudnia <i>/</i> dane fikcyjne</span><small>21 <i>/</i> 22</small></header>
+        <h2>Kto wysłał wiadomość nr <em>417</em>?</h2>
+        <code class="entry">12:04:08 UTC   <mark>203.0.113.20</mark>   POST /wiadomosci   201</code>
+        <table class="logbook" aria-label="Dziennik aplikacji">
+          <colgroup><col style="width:226px"><col style="width:324px"><col style="width:330px"><col style="width:176px"><col style="width:384px"></colgroup>
+          <thead><tr><th scope="col">Czas UTC</th><th scope="col">IP</th><th scope="col" class="fragment" data-fragment-index="0">Rodzaj adresu</th><th scope="col" class="fragment" data-fragment-index="1">Sesja</th><th scope="col">Zdarzenie</th></tr></thead>
+          <tbody>
+            <tr><td>12:01:00</td><td>198.51.100.10</td><td class="kind fragment" data-fragment-index="0">Operator dostępu</td><td class="session fragment match" data-fragment-index="1">A81<svg class="brace" aria-hidden="true" viewBox="0 0 30 100" preserveAspectRatio="none"><path d="M2 1 Q15 1 15 13 V38 Q15 50 28 50 Q15 50 15 62 V87 Q15 99 2 99"/></svg></td><td class="event">Otwarcie edytora</td></tr>
+            <tr class="selected"><td>12:04:08</td><td>203.0.113.20</td><td class="kind fragment" data-fragment-index="0">Wyjście VPN</td><td class="session fragment match" data-fragment-index="1">A81</td><td class="event">Publikacja nr 417</td></tr>
+            <tr><td>12:07:00</td><td>203.0.113.20</td><td class="kind fragment" data-fragment-index="0">Wyjście VPN</td><td class="session fragment" data-fragment-index="1">B91</td><td class="event">Odczyt nr 417</td></tr>
+            <tr><td>12:09:00</td><td>192.0.2.30</td><td class="kind fragment" data-fragment-index="0">Wyjście Tora</td><td class="session fragment" data-fragment-index="1">C11</td><td class="event">Odczyt nr 417</td></tr>
+            <tr><td>12:12:00</td><td>192.0.2.30</td><td class="kind fragment" data-fragment-index="0">Wyjście Tora</td><td class="session fragment" data-fragment-index="1">C12</td><td class="event">Odczyt nr 417</td></tr>
+          </tbody>
+        </table>
+        <p class="registry fragment" data-fragment-index="2">W chwili publikacji sesja <b>A81</b> była uwierzytelniona na koncie <b>K17</b> (kormoran).</p>
+        <aside class="notes">
+          <div data-cue="0"><strong>21/22 · 105–115 min · Wejście</strong>
+            <p><strong>105–107 · Wróć do wiersza z okładki. Daj pełną minutę ciszy na wybór pary wpisów. Zbierz dwa uzasadnienia.</strong></p>
+            <p>Sprawa 001. Znowu jesteśmy w naszym fikcyjnym przykładzie. U góry macie ten sam zapis, który przysłał administrator. Teraz pod spodem dostajemy pięć zdarzeń. Wyróżniony wiersz wskazuje już wprost publikację numer 417. Przeczytajcie godziny i działania po prawej.</p>
+            <p>Każdy wybiera dwa zdarzenia, które jego zdaniem najlepiej do siebie pasują. Obok zapisuje kryterium. Jeśli chcecie, możecie wybrać publikację i odczyt. Możecie też wybrać dwa zupełnie inne zdarzenia. Na razie pracujemy osobno. Macie minutę.</p>
+            <p><strong>Po minucie zapisz na tablicy dwie pary godzin i zastosowane kryteria. Gdy wszyscy wybrali tę samą parę, zaproponuj edytor i publikację jako konkurencyjną hipotezę.</strong></p>
+            <p>Kto połączył dwunastą cztery z dwunastą siedem? Ten sam adres, ta sama wiadomość. Kto połączył otwarcie edytora z publikacją? Tu z kolei przemawia kolejność działań. A co łączy ostatnie dwa wiersze? Zatrzymajcie pierwsze odpowiedzi. Za każdym następnym razem będziemy sprawdzać, czy nowa informacja dotyczy akurat waszego kryterium.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>21/22 · 105–115 min · Klik 1/3</strong>
+            <p><strong>107–109 · Odsłoń klasy adresów. Przejdź po kolumnie od góry. Zbierz przykład różnych osób pod jednym adresem.</strong></p>
+            <p>Dodajemy informacje o funkcji tych adresów w chwili zdarzeń. Pierwszy zapis dotyczy operatora dostępu. Przy publikacji widzimy wyjście VPN. Trzy minuty później ktoś odczytał wiadomość z tego samego adresu wyjściowego. Dwa ostatnie odczyty przyszły z wyjścia Tora.</p>
+            <p>Teraz proszę osobę, która połączyła publikację i odczyt po adresie, o obronę swojego stanowiska. Co pozostało prawdziwe? Oba zdarzenia miały wspólny adres widoczny przez forum. Co mogłoby tłumaczyć ten obraz przy dwóch różnych użytkownikach? Wspólna brama wyjściowa i translacja, którą przed chwilą widzieliśmy.</p>
+            <p>Spójrzmy na dwa ostatnie odczyty. Czy z identycznego wyjścia wynika, że użyto tego samego obwodu Tora? Serwis widzi połączenie z wyjścia. Nie mamy od niego wewnętrznego identyfikatora obwodu. Zastanówcie się też nad pierwszą parą. Czy zmiana adresu pomiędzy edytorem a publikacją wyklucza tę samą przeglądarkę? Przypomnijcie sobie nasz pokaz z włączaniem VPN.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="2" hidden><strong>21/22 · 105–115 min · Klik 2/3</strong>
+            <p><strong>109–112 · Zacznij od klamry A81. Zostaw 30 sekund na korektę wyboru. Poproś o wskazanie pary o tym samym IP i różnych sesjach.</strong></p>
+            <p>Teraz aplikacja podaje sesje. W tym ćwiczeniu każdy skrót jednoznacznie oznacza jedną sesję. Powtarza się A81. Odczytajcie czynności po prawej, do których prowadzi klamra. Otwarcie edytora o 12:01 oraz publikacja o 12:04:08. Zmienił się adres, a aplikacja zachowała ciągłość sesji. Kto zmienia pierwszą odpowiedź? Które dokładnie pole ją zmieniło?</p>
+            <p>Przejdźmy w dół. Odczyt o 12:07 ma B91. Wspólny adres z publikacją pozostaje faktem, ale aplikacja rozróżnia sesje. Ostatnie dwa wiersze mają C11 i C12. Czy potrafimy teraz policzyć ludzi? Policzmy najpierw to, co faktycznie zapisano. Pięć zdarzeń. Trzy różne adresy. Cztery identyfikatory sesji. Ile osób? Spróbujcie pokazać mi, z której kolumny wzięlibyście tę liczbę.</p>
+            <p>Wyobraźcie sobie, że otwieram wpis na laptopie i na telefonie. Dwie sesje, jedna osoba. A teraz wyobraźcie sobie komputer w sali, od którego wstałem bez wylogowania. Sesja jedna, ale przy klawiaturze mogła usiąść druga osoba. Obie sytuacje pokazują, dlaczego samo liczenie sesji nie daje liczby ludzi.</p>
+            <p>Za chwilę dostaniecie ostatnią informację. Zwróćcie uwagę, jakiego odcinka czasu dotyczy.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+          <div data-cue="3" hidden><strong>21/22 · 105–115 min · Klik 3/3</strong>
+            <p><strong>112–115 · Wskaż zapis pod tabelą. Daj parom 90 sekund na zdanie do opinii oraz scenariusz alternatywny. Zbierz dwa warianty.</strong></p>
+            <p>W chwili publikacji sesja A81 była uwierzytelniona na koncie K17, oznaczonym jako kormoran. Skąd wiemy to teraz? Z rejestru aplikacji odnoszącego się do konkretnej chwili. Wcześniej widzieliśmy ten pseudonim przy pytaniu o zajęcia. Sam ten wcześniejszy widok nie pozwalał przypisać wiadomości 417 do konta.</p>
+            <p>Wróćcie w parach do swojej hipotezy. Jedna osoba układa możliwie precyzyjne zdanie o publikacji. Druga ma wymyślić inną sytuację, która zostawiłaby takie same zapisy. Uwzględnijcie załącznik i powszechnie dostępny wzór. Oba miały wpisane „Pracownia 204”. Czy to rozwiązuje problem osoby przy stanowisku?</p>
+            <p><strong>Po pracy w parach poproś o opis alternatywy bez przesądzania, że faktycznie się wydarzyła.</strong></p>
+            <p>Jedna wersja to właściciel konta, który sam otworzył edytor, zmienił trasę i kliknął „Opublikuj”. Druga to ktoś, kto zastał otwartą sesję. W obu wersjach serwis może zobaczyć A81 i K17. Zmiana adresu pasuje do przejścia na VPN, ale dziennik nie wskazuje osoby, która go uruchomiła. Czy mamy dowód, że autor tekstu był też osobą, która nacisnęła przycisk? Zachowajcie odpowiedź. Teraz schowam tabelę.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/pdfinfo.1.html" target="_blank" rel="noopener">pdfinfo</a></details>
+          </div>
+        </aside>
+      </section>
+
+      <section class="verdict">
+        <h2>Kto wysłał wiadomość nr <em>417</em>?</h2>
+        <p class="opinion fragment" data-fragment-index="0">Aplikacja zarejestrowała publikację wiadomości nr&nbsp;417 w&nbsp;sesji&nbsp;<b>A81</b>, powiązanej w&nbsp;tym czasie z&nbsp;kontem&nbsp;<b>K17</b>. <strong>Dostępne zapisy nie pozwalają ustalić, kto obsługiwał urządzenie.</strong></p>
+        <aside class="notes">
+          <div data-cue="0"><strong>22/22 · 115–120 min · Wejście</strong>
+            <p><strong>115–117 · Zostaw samo pytanie przez dwie minuty. Wskaż odpowiedzi z tablicy. Poproś dwie osoby o odczytanie wniosków. Wstrzymaj ostatni klik.</strong></p>
+            <p>Wróciliśmy do pierwszego pytania. Na początku poprosiłem was o jedną informację od administratora. Przeczytajmy obie odpowiedzi z tablicy. Co rzeczywiście dałaby nam pierwsza? Do jakiego miejsca doszlibyśmy z drugą? Gdybyśmy znali tylko właściciela adresu wyjściowego, czy wiedzielibyśmy, kto siedział przy komputerze?</p>
+            <p>Teraz każdy ma chwilę na ostatnią korektę. W waszym zdaniu podkreślcie podmiot i czasownik. Jeżeli napisaliście „użytkownik wysłał”, sprawdźcie, co uprawnia was do wskazania użytkownika. Jeśli napisaliście „aplikacja zarejestrowała”, wskażcie konkretny zapis, który moglibyśmy dołączyć do opinii. Posłuchajmy dwóch wersji.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a></details>
+          </div>
+          <div data-cue="1" hidden><strong>22/22 · 115–120 min · Klik 1/1</strong>
+            <p><strong>117–120 · Odsłoń wniosek. Przeczytaj go w całości. Po ostatnim pytaniu zostaw 30 sekund na odpowiedzi. Zakończ na tym ekranie.</strong></p>
+            <p>Aplikacja zarejestrowała publikację wiadomości numer 417 w sesji A81, powiązanej w tym czasie z kontem K17. Dostępne zapisy nie pozwalają ustalić, kto obsługiwał urządzenie.</p>
+            <p>Pierwsze zdanie wykorzystuje to, co udało się potwierdzić. Jest mocniejsze niż ogólne stwierdzenie, że wiadomość przyszła z jakiegoś VPN. Potrafimy wskazać konkretne zdarzenie, sesję, a nawet konto. Drugie zdanie mówi dokładnie, czego jeszcze brakuje. W tym miejscu proponuję ostatnie pytanie. Jaki ślad pomógłby odróżnić właściciela konta od osoby, która zastała otwartą sesję w pracowni?</p>
+            <p>Jeśli proponujecie rejestr logowania do stanowiska, zapytam, czy osoba, która się zalogowała, przez cały czas była przy komputerze. Jeśli proponujecie lokalny zapis edytora, zapytam, czy pokazuje utworzenie treści, jej późniejszą zmianę, czy samo otwarcie dokumentu. Jeśli proponujecie informację o obecności w sali, zapytam jeszcze o konkretny komputer i właściwy czas. Każdy z tych śladów może pomóc odróżnić nasze wersje. Każdy odpowiada na trochę inne pytanie.</p>
+            <p>Kiedy następnym razem usłyszycie, że ktoś „został rozpoznany po IP”, wróćcie do naszego pierwszego wiersza. Kto go zapisał? Co widział w tym miejscu sieci? Który zapis pozwolił przejść od adresu do sesji, od sesji do konta, a od konta do człowieka? W sprawie 417 umiemy pokazać dwa takie przejścia. Ostatnie pozostaje otwarte.</p>
+            <details><summary>Źródła</summary><a href="https://www.rfc-editor.org/rfc/rfc6302.html" target="_blank" rel="noopener">RFC 6302, § 2–3</a> · <a href="https://support.torproject.org/tor-browser/features/managing-identities/" target="_blank" rel="noopener">Zarządzanie tożsamością</a></details>
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VPN i Tor · Propozycja animacji</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/reveal/reset.css">
+  <link rel="stylesheet" href="vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="vendor/reveal/reveal.js"></script>
+  <script defer src="vendor/reveal/notes.js"></script>
+  <link rel="stylesheet" href="src/propozycja.css">
+  <script defer src="src/main.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <marker id="bluehead" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0 0 20 10 0 20 4 10Z" fill="#83caff"/>
+      </marker>
+      <marker id="goldhead" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="5" markerHeight="5" orient="auto">
+        <path d="M0 0 20 10 0 20 4 10Z" fill="#ffbf65"/>
+      </marker>
+      <pattern id="cipher" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <rect width="14" height="14" fill="#153555"/>
+        <path d="M0 0V14" stroke="#285176" stroke-width="7"/>
+      </pattern>
+    </defs>
+  </svg>
+  <main class="reveal">
+    <div class="slides">
+      <section class="study-1">
+        <header><span>CGNAT <i>/</i> odpowiedź serwera</span><small>01 <i>/</i> 04</small></header>
+        <h2>Do kogo wróci odpowiedź na port 51824?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-1">
+            <desc id="sample-1">Do kogo wróci odpowiedź na port 51824?</desc>
+            <text x="1410" y="277" class="name" text-anchor="middle">Serwer WWW</text>
+            <text x="1410" y="336" class="mono sky" text-anchor="middle">192.0.2.80</text>
+            <text x="801" y="277" class="name" text-anchor="middle">CGNAT operatora</text>
+            <text x="801" y="336" class="mono sky" text-anchor="middle">198.51.100.10</text>
+            <text x="80" y="277" class="name" text-anchor="start">Łącze abonenta</text>
+            <g>
+              <circle cx="159" cy="417" r="48" class="node"/>
+              <text x="159" y="429" class="mono big" text-anchor="middle">A</text>
+            </g>
+            <g>
+              <circle cx="159" cy="621" r="48" class="node"/>
+              <text x="159" y="633" class="mono big" text-anchor="middle">B</text>
+            </g>
+            <path d="M210 417H428Q466 417 495 450L598 515M210 621H428Q466 621 495 588L598 523" class="trace muted" />
+            <path d="M1458 519H1002" class="trace muted" />
+            <rect x="598" y="376" width="404" height="291" rx="14" class="table"/>
+            <text x="800" y="433" class="sky" text-anchor="middle">Mapowania TCP</text>
+            <path d="M598 460H1002" class="trace muted" />
+            <text x="801" y="533" class="big mono query" text-anchor="middle">?</text>
+            <text x="801" y="627" class="big mono query" text-anchor="middle">?</text>
+            <g class="returning">
+              <path d="M1110 478H1328V560H1110L1066 519Z" class="gold-fill"/>
+              <text x="1201" y="533" class="mono dark big" text-anchor="middle">:51824</text>
+            </g>
+            <g class="fragment lookup" data-fragment-index="0">
+              <text x="800" y="533" class="mono big" text-anchor="middle">A   ↔   51824</text>
+              <text x="800" y="627" class="mono big" text-anchor="middle">B   ↔   53110</text>
+            </g>
+            <g class="fragment found" data-fragment-index="1">
+              <rect x="622" y="478" width="356" height="79" rx="9" class="outline"/>
+              <path d="M1066 519H1005" class="trace amber-trace" marker-end="url(#goldhead)"/>
+            </g>
+            <g class="fragment picked" data-fragment-index="2">
+              <path d="M598 515L495 450Q466 417 428 417H220" class="trace amber-trace growing reverse" marker-end="url(#goldhead)"/>
+              <circle cx="159" cy="417" r="61" class="outline"/>
+              <text x="800" y="788" class="large" text-anchor="middle">Czy to wystarczy, żeby wskazać konkretny laptop?</text>
+            </g>
+            <text x="800" y="788" class="mono lead" text-anchor="middle">Serwer wysyła odpowiedź na 198.51.100.10:51824.</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          <p>Przed pokazem A. Oba łącza korzystają z jednego publicznego IP. Serwer odpowiada w istniejącym połączeniu TCP. Którędy wróci odpowiedź?</p>
+          <p>1. Pokaż wycinek aktywnej tablicy translacji, uproszczony dla tego samego serwera i chwili. 2. Dopasuj port docelowy odpowiedzi do wcześniej przydzielonego portu źródłowego. 3. Prześledź drogę do łącza A. Router domowy może obsługiwać kilka urządzeń. Bieżące mapowanie może wygasnąć. Do późniejszej analizy potrzebujemy historycznego zapisu.</p>
+          <a href="https://www.rfc-editor.org/rfc/rfc3022.html#section-2.2">RFC 3022, pkt 2.2</a>
+        </aside>
+      </section>
+
+      <section class="study-2">
+        <header><span>WireGuard <i>/</i> dwa adresy docelowe</span><small>02 <i>/</i> 04</small></header>
+        <h2>Dlaczego operator widzi inny adres?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-2">
+            <desc id="sample-2">Dlaczego operator widzi inny adres?</desc>
+            <path d="M166 347H1412" class="trace muted" marker-end="url(#bluehead)"/>
+            <text x="168" y="295" class="name" text-anchor="middle">Klient</text>
+            <circle cx="168" cy="347" r="13" class="node"/>
+            <text x="526" y="295" class="name" text-anchor="middle">Operator</text>
+            <circle cx="526" cy="347" r="13" class="node"/>
+            <text x="920" y="295" class="name" text-anchor="middle">Brama VPN</text>
+            <circle cx="920" cy="347" r="13" class="node"/>
+            <text x="1434" y="295" class="name" text-anchor="middle">Serwis WWW</text>
+            <circle cx="1434" cy="347" r="13" class="node"/>
+            <g class="traveller">
+              <path d="M142 325h46l25 22-25 22h-46Z" class="gold-fill"/>
+            </g>
+            <text x="920" y="414" class="mono sky" text-anchor="middle">203.0.113.20</text>
+            <text x="1434" y="414" class="mono sky" text-anchor="middle">192.0.2.80</text>
+            <g class="inner">
+              <rect x="480" y="516" width="640" height="123" rx="8" class="table"/>
+              <text x="800" y="589" class="mono" text-anchor="middle">IP → 192.0.2.80  |  TCP  |  TLS</text>
+            </g>
+            <g class="fragment tunnel" data-fragment-index="0">
+              <g class="shell">
+                <rect x="97" y="486" width="1406" height="183" rx="13" class="outline"/>
+                <text x="409" y="566" class="mono big amber" text-anchor="middle">IP → 203.0.113.20</text>
+                <text x="409" y="618" class="mono sub" text-anchor="middle">UDP  /  WireGuard</text>
+                <rect x="767" y="513" width="652" height="129" rx="8" fill="url(#cipher)"/>
+                <text x="1093" y="589" class="name" text-anchor="middle">Zaszyfrowany pakiet IP</text>
+              </g>
+            </g>
+            <g class="fragment at-provider" data-fragment-index="1">
+              <text x="800" y="785" class="large" text-anchor="middle">Operator widzi połączenie z bramą VPN.</text>
+            </g>
+            <g class="fragment at-gateway" data-fragment-index="2">
+              <text x="800" y="785" class="name" text-anchor="middle">Brama zdejmuje osłonę VPN. Dane TLS pozostają zaszyfrowane.</text>
+            </g>
+            <g class="fragment at-server" data-fragment-index="3">
+              <text x="800" y="785" class="large" text-anchor="middle">Serwis kończy TLS i odczytuje żądanie.</text>
+              <rect x="473" y="505" width="654" height="145" rx="8" class="message"/>
+              <text x="800" y="593" class="mono dark huge" text-anchor="middle">POST /wiadomosci</text>
+            </g>
+            <text x="800" y="785" class="large intro" text-anchor="middle">Przeglądarka wysyła żądanie HTTPS do serwisu WWW.</text>
+            <text x="800" y="785" class="large quiz" text-anchor="middle">Który adres odczyta operator z nagłówka IP?</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          <p>Przyjmij działający pełny tunel WireGuard oraz HTTPS po TCP. To powiększenie wybranych pól. Rozróżnij docelowy IP serwisu i IP bramy VPN.</p>
+          <p>1. Klient szyfruje wewnętrzny pakiet i dodaje nagłówki zewnętrzne. Zatrzymaj się na głosowanie. 2. Operator widzi IP bramy w nagłówku zewnętrznym. 3. Brama odszyfrowuje pakiet IP i przekazuje go w stronę WWW. Tu pomijamy translację adresu źródłowego. 4. Serwis kończy TLS. Czy treść na pewno trafiła do jego logów?</p>
+          <a href="https://www.wireguard.com/">WireGuard, enkapsulacja IP</a>
+        </aside>
+      </section>
+
+      <section class="study-3">
+        <header><span>Tor <i>/</i> zestawianie obwodu</span><small>03 <i>/</i> 04</small></header>
+        <h2>Czy klient łączy się bezpośrednio z Exit?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-3">
+            <desc id="sample-3">Czy klient łączy się bezpośrednio z Exit?</desc>
+            <text x="165" y="299" class="name" text-anchor="middle">Klient</text>
+            <g>
+              <circle cx="165" cy="421" r="48" class="node"/>
+              <text x="165" y="433" class="mono big" text-anchor="middle">K</text>
+            </g>
+            <path d="M221 421H519 M641 421H932 M1054 421H1345" class="trace guide"/>
+            <text x="580" y="299" class="name" text-anchor="middle">Guard</text>
+            <g>
+              <circle cx="580" cy="421" r="48" class="node"/>
+              <text x="580" y="433" class="mono big" text-anchor="middle">G</text>
+            </g>
+            <g class="fragment key key-0" data-fragment-index="0">
+              <path d="M222 421H519" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="370" y="390" class="mono sky" text-anchor="middle">CREATE2</text>
+              <circle cx="580" cy="421" r="63" class="outline"/>
+              <text x="165" y="579" class="mono amber" text-anchor="middle">Klucze</text>
+              <text x="580" y="579" class="mono amber" text-anchor="middle">Klucze G</text>
+              <text x="94" y="633" class="mono amber big" text-anchor="middle">G</text>
+              <text x="800" y="741" class="large summary" text-anchor="middle">Klient uzgadnia klucze z pierwszym węzłem.</text>
+            </g>
+            <text x="993" y="299" class="name" text-anchor="middle">Middle</text>
+            <g>
+              <circle cx="993" cy="421" r="48" class="node"/>
+              <text x="993" y="433" class="mono big" text-anchor="middle">M</text>
+            </g>
+            <g class="fragment key key-1" data-fragment-index="1">
+              <path d="M165 491V503H579" class="trace amber-trace growing extension" marker-end="url(#goldhead)"/>
+              <text x="360" y="548" class="mono amber extension" text-anchor="middle">EXTEND2</text>
+              <path d="M635 421H932" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="783" y="390" class="mono sky" text-anchor="middle">CREATE2</text>
+              <circle cx="993" cy="421" r="63" class="outline"/>
+              <text x="993" y="579" class="mono amber" text-anchor="middle">Klucze M</text>
+              <text x="165" y="633" class="mono amber big" text-anchor="middle">M</text>
+              <text x="800" y="741" class="large summary" text-anchor="middle">Klient uzgadnia klucze z Middle za pośrednictwem Guard.</text>
+            </g>
+            <text x="1406" y="299" class="name" text-anchor="middle">Exit</text>
+            <g>
+              <circle cx="1406" cy="421" r="48" class="node"/>
+              <text x="1406" y="433" class="mono big" text-anchor="middle">E</text>
+            </g>
+            <g class="fragment key key-2" data-fragment-index="2">
+              <path d="M165 491V503H992" class="trace amber-trace growing extension" marker-end="url(#goldhead)"/>
+              <text x="360" y="548" class="mono amber extension" text-anchor="middle">EXTEND2</text>
+              <path d="M1048 421H1345" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="1196" y="390" class="mono sky" text-anchor="middle">CREATE2</text>
+              <circle cx="1406" cy="421" r="63" class="outline"/>
+              <text x="1406" y="579" class="mono amber" text-anchor="middle">Klucze E</text>
+              <text x="236" y="633" class="mono amber big" text-anchor="middle">E</text>
+              <text x="800" y="741" class="large summary" text-anchor="middle">Klient uzgadnia klucze z Exit przez Guard i Middle.</text>
+            </g>
+            <text x="800" y="741" class="large intro" text-anchor="middle">Dokąd klient wyśle pierwszą wiadomość?</text>
+            <g class="fragment explain" data-fragment-index="1">
+              <text x="800" y="823" class="sub" text-anchor="middle">Klient wysyła EXTEND2 przez gotową część obwodu. Ostatni węzeł wysyła dalej CREATE2.</text>
+            </g>
+          </svg>
+        </div>
+        <aside class="notes">
+          <p>Zanim popłynie ruch do WWW, klient buduje obwód. Przykład pomija mostki i dodatkowy VPN. Litery G, M i E oznaczają osobne zestawy kluczy dla obu kierunków.</p>
+          <p>1. Klient łączy się z Guard i uzgadnia klucze. 2. Żądanie EXTEND2 biegnie do Guard. Guard wysyła CREATE2 do Middle. Klient uzgadnia klucze z Middle. 3. Analogicznie klient prosi Middle o rozszerzenie do Exit. Odpowiedzi wracają już zbudowaną trasą. Ile połączeń z przekaźnikami wychodzi bezpośrednio z laptopa dla tego obwodu? Jedno, do Guard. Dopiero teraz otwórz strumień do WWW.</p>
+          <a href="https://spec.torproject.org/tor-spec/creating-circuits.html">Specyfikacja Tora, budowa obwodu</a>
+        </aside>
+      </section>
+
+      <section class="study-4">
+        <header><span>Dream Market <i>/</i> Bitcoin</span><small>04 <i>/</i> 04</small></header>
+        <h2>W którym miejscu pojawia się nazwisko?</h2>
+        <div class="scene">
+          <svg viewBox="0 0 1600 900" role="img" aria-labelledby="sample-4">
+            <desc id="sample-4">W którym miejscu pojawia się nazwisko?</desc>
+            <text x="275" y="311" class="sub" text-anchor="middle">Profil na forum</text>
+            <text x="275" y="391" class="mono big" text-anchor="middle">OxyMonster</text>
+            <path d="M275 420V521" class="trace guide" marker-end="url(#bluehead)"/>
+            <text x="275" y="586" class="name" text-anchor="middle">Adres napiwków</text>
+            <g class="fragment transfers" data-fragment-index="0">
+              <path d="M453 575H603" class="trace growing" marker-end="url(#bluehead)"/>
+              <text x="800" y="311" class="sub" text-anchor="middle">Transakcje wychodzące</text>
+              <circle class="transfer linked" cx="671" cy="399" r="19"/>
+              <circle class="transfer linked" cx="736" cy="399" r="19"/>
+              <circle class="transfer linked" cx="801" cy="399" r="19"/>
+              <circle class="transfer linked" cx="866" cy="399" r="19"/>
+              <circle class="transfer linked" cx="931" cy="399" r="19"/>
+              <circle class="transfer linked" cx="671" cy="464" r="19"/>
+              <circle class="transfer linked" cx="736" cy="464" r="19"/>
+              <circle class="transfer linked" cx="801" cy="464" r="19"/>
+              <circle class="transfer linked" cx="866" cy="464" r="19"/>
+              <circle class="transfer linked" cx="931" cy="464" r="19"/>
+              <circle class="transfer linked" cx="671" cy="529" r="19"/>
+              <circle class="transfer linked" cx="736" cy="529" r="19"/>
+              <circle class="transfer linked" cx="801" cy="529" r="19"/>
+              <circle class="transfer linked" cx="866" cy="529" r="19"/>
+              <circle class="transfer linked" cx="931" cy="529" r="19"/>
+              <circle class="transfer" cx="671" cy="613" r="19"/>
+              <circle class="transfer" cx="736" cy="613" r="19"/>
+              <text x="800" y="704" class="mono" text-anchor="middle">17 transakcji</text>
+            </g>
+            <g class="fragment attributed" data-fragment-index="1">
+              <path d="M986 463H1113" class="trace amber-trace growing" marker-end="url(#goldhead)"/>
+              <text x="1328" y="396" class="sub" text-anchor="middle">Portfele</text>
+              <text x="1328" y="476" class="mono big amber" text-anchor="middle">LocalBitcoins</text>
+              <text x="800" y="704" class="mono amber big" text-anchor="middle">15 z 17</text>
+              <rect x="630" y="357" width="342" height="214" rx="28" class="outline"/>
+            </g>
+            <g class="fragment person" data-fragment-index="2">
+              <path d="M1328 510V534M1328 587V644" class="trace guide" marker-end="url(#bluehead)"/>
+              <text x="1328" y="704" class="name" text-anchor="middle">Gal Vallerius</text>
+              <text x="1328" y="571" class="sub" text-anchor="middle">Dane spoza sieci BTC</text>
+              <text x="800" y="794" class="body" text-anchor="middle">Dodatkowy ślad pochodził z porównania stylu wpisów.</text>
+            </g>
+            <text x="800" y="854" class="source sub" text-anchor="middle">Streszczenie  /  US v. Vallerius, dok. 37, s. 3  ·  BleepingComputer, 2018, pkt 40–41</text>
+          </svg>
+        </div>
+        <aside class="notes">
+          <p>Odrębna sprawa. Co wiemy z forum, co z łańcucha bloków, a co z pozostałych ustaleń?</p>
+          <p>1. Każdy punkt oznacza jedną z 17 analizowanych transakcji wychodzących. Położenie nie koduje kwoty ani czasu. 2. Według śledczych 15 prowadziło do portfeli w LocalBitcoins. Co wiemy o dwóch pozostałych? Z tego zestawienia nie wyciągamy o nich wniosku. 3. Śledczy powiązali portfele z Galem Valleriusem. Oddziel publiczny zapis od przypisania portfela. Porównano również styl wpisów. Kto mógł zamieścić cudzy adres w swoim profilu?</p>
+          <a href="https://images.law.com/contrib/content/uploads/documents/392/19380/vallerius-deny.pdf#page=3" target="_blank" rel="noopener">US v. Vallerius, dok. 37, s. 3</a> · <a href="https://www.bleepingcomputer.com/news/legal/dark-web-drug-vendor-pleads-guilty-after-feds-traced-his-bitcoin-transactions/" target="_blank" rel="noopener">BleepingComputer, przytoczone pkt 40–41</a> · <a href="https://www.justice.gov/usao/page/file/1106771/dl#page=107" target="_blank" rel="noopener">Opracowanie Departamentu Sprawiedliwości USA</a>
+        </aside>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
