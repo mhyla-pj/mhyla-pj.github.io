@@ -1,7 +1,7 @@
 ---
 layout: lab
 course: UKOS
-type: stacjonarne
+type: [ stacjonarne, niestacjonarne ]
 lab_nr: 8
 subject: LAMP stack
 description: Stos lamp, znaczy się
