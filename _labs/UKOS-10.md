@@ -6,72 +6,37 @@ lab_nr: 10
 subject: Użytkownicy, grupy i serwer FTP
 description: Prawy do lewego
 ---
+Cały lab napisany jest do pracy na uczelnianej infrastrukturze
 
 ## Jak skopiować plik na jakiś inny komputer?
 
-Chciałbym, żeby osoba siedząca obok mogła mi wrzucić na dysk jakiś plik. Alternatywnie, chciałbym umieścić jakiś plik na swoim serwerze. Chciałbym też decydować, do których katalogów będzie mógł wejść z zewnątrz jakiś użytkownik i w których będzie mógł coś zapisać. A najlepiej, żeby nikt nikomu nie musiał podawać żadnych (albo zbyt wielu) haseł. Da się?
+Czasem może się zdarzyć, że potrzebujemy uzyskać dostęp do plików znajdujących się na innym komputerze - dla przykładu, serwerze, na którym hostowana jest nasza strona. Czasem może się zdarzyć sytuacja, w ktorej w domu zorientujemy się że wyjątkowo cenny projekt na zajęcia grzecznie leży sobie na uczelnianym dysku Z:, a my akurat niefortunnie, nie jesteśmy na uczelni. 
 
-Zrealizujemy to przy pomocy **FTP** (*File Transfer Protocol*), czyli protokołu służącego do przesyłania plików. Serwerem będzie u nas `vsftpd`, a jako klienta użyjemy **Midnight Commandera** (MC). MC jest przyjemny, bo tak naprawdę, żeby przerzucić plik z jednego komputera na drugi, wystarczy wcisnąć **F5**. Najwięcej roboty będziemy mieli z doprowadzeniem do sytuacji, w której wystarczy wcisnąć F5.
-
-**Dobierzcie się w pary.** Każde z was stawiać dzisiaj będzie serwer na swojej wirtualce i łączy się z serwerem drugiej osoby.
+Dostęp do takich plików możemy uzyskać przy pomocy **FTP** (*File Transfer Protocol*), czyli protokołu służącego do przesyłania plików. Serwerem będzie u nas `vsftpd`, a jako klienta użyjemy, dla ułatwienia, **Midnight Commandera** (MC). MC jest przyjemny, bo tak naprawdę, żeby przerzucić plik z jednego komputera na drugi, wystarczy wcisnąć **F5**. Najwięcej roboty będziemy mieli z doprowadzeniem do sytuacji, w której wystarczy wcisnąć F5.
 
 ## Setup wstępny
 
-Uruchomcie Ubuntu w VirtualBoxie. Póki mamy dostęp do Internetu, zainstalujmy sobie oba programy.
+Zacząć musimy od konfiguracji port-forwardingu. Naszym celem jest bowiem udostępnianie stawianego przez nas serwera FTP "na zewnątrz" -  tak abyście wy mogli podłączyć się z FTP prowadzącego, a on z waszym. Pierwszym krokiem będzie jednak skonfigurowanie przekierowania portów na testowym przykładzie. Stawiana przez nas na poprzednich zajęciach aplikacja hostowana jest lokalnie, na porcie 80. 
+
+W Virtualbox, w ustawieniach maszyny w zakładce "Sieć" należy wybrać "Przekierowania portów" - to skieruje nas do menu, w którym należy wprowadzić odpowiednie przekierowania. 
+
+| Pole | Wartość |
+|---|---|
+| Nazwa | Apache |
+| Protokół | TCP |
+| IP gospodarza | x.x.x.x |
+| Port gospodarza | 8080 |
+| IP gościa | pozostaw puste |
+| Port gościa | 80 |
+
+Zwrócić należy uwagę, że pole IP gospodarza u każdego będzie inne. Adres swojego komputera znaleźć można wykonując w `cmd` Windowsa polecenie `ipconfig`
+
+Uruchamiamy swojego linuxa w VirtualBoxie. 
 
 ```bash
 sudo apt update
 sudo apt install vsftpd mc
-sudo systemctl disable --now vsftpd
-ip -br -4 addr
 ```
-
-Właśnie wyłączyliśmy serwer, który przed chwilą zainstalowaliśmy. Pakiet przy instalacji potrafi go od razu uruchomić, a my chcemy najpierw ustalić, komu pozwolimy się logować. Włączymy go sobie ręcznie.
-
-Porównajcie ostatni wynik. Ile osób w tej sali ma adres `10.0.2.15`? Przy domyślnych ustawieniach VirtualBoxa może się okazać, że wszyscy. Każda wirtualka ma swój własny NAT. Spróbujcie teraz wytłumaczyć komputerowi, że chodzi wam o to `10.0.2.15` dwa krzesła dalej.
-
-Zapiszcie nazwę karty, przy której jest ten adres, np. `eth0`. **Wyłączcie Ubuntu** z menu systemu. **Nie zapisujemy stanu maszyny!**
-
-### Dokładamy drugą kartę sieciową
-
-W VirtualBoxie wybieramy naszą maszynę, następnie **Ustawienia → Sieć**. Kartę 1 zostawiamy w spokoju. W zakładce **Karta 2** zaznaczamy **Włącz kartę sieciową** i sprawdzamy, czy zaznaczone jest też **Virtual Cable Conected**. Jeśli widać tylko część opcji należy przełączyć widok ustawień na zaawansowany.
-
-Od tego momentu musimy trzymać kciuki, że trafiłem z konfiguracją sieciową na uczelni.
-
-### Dwa komputery w wydzielonej sieci z automatycznym przydzielaniem adresów
-
-W polu **Podłączona do** wybieramy **Mostkowana karta sieciowa** (*Bridged Adapter*). Z listy poniżej wybierzcie fizyczną kartę podłączoną do sieci wskazanej przez prowadzącego. Po uruchomieniu Lubuntu sprawdźcie, jakie adresy dostały obie maszyny.
-
-```bash
-ip -br -4 addr
-```
-
-Interesuje nas adres przy **nowej** karcie, np. `enp0s8`. Jeżeli go nie ma albo zaczyna się od `169.254.` - dajcie znać. 
-
-### Który adres jest czyj?
-
-Wyświetlcie adresy obu kart na swojej wirtualce.
-
-```bash
-ip -br -4 addr
-```
-
-Zapiszcie sobie **mój adres IP** i **adres IP drugiej osoby**. Bierzemy adresy z drugiej karty, bez ukośnika i tego, co po nim. Na przykład tak wyglądałaby moja ściąga, gdybym pracował na maszynie A.
-
-| Do czego użyję adresu? | Przykładowy adres |
-| --- | --- |
-| Mój serwer ma na tym adresie czekać na połączenia | `192.168.77.11` |
-| Pod ten adres będę wysyłał pliki | `192.168.77.12` |
-
-Druga osoba musi zamienić te adresy miejscami. Przy mostkowaniu możecie mieć zupełnie inne numery. Podstawiajcie swoje w dalszej części instrukcji.
-
-Sprawdźmy, czy odezwie się **druga maszyna**.
-
-```bash
-ping -c 3 192.168.77.12
-```
-
-Poproście drugą osobę, żeby sprawdziła to samo w drugą stronę. Jeśli obie maszyny odpowiadają, jedziemy dalej. Jeśli nie, porównajcie adresy i ustawienia kart z prowadzącym. Instalowanie jeszcze raz serwera FTP nic tu nie pomoże.
 
 ## Jako kto jestem zalogowany?
 
@@ -112,14 +77,14 @@ Który fragment wiersza w `/etc/passwd` odpowiada numerowi `uid` z wyniku `id la
 
 ## Trochę prywatności
 
-W `/srv/ukos` utworzymy trzy katalogi. Każdy z użytkowników dostanie swój prywatny katalog, a do trzeciego, o bardzo wyszukanej nazwie `wspolne`, wpuścimy obu.
+W `/srv/ukos` utworzymy trzy katalogi. Każdy z użytkowników dostanie swój prywatny katalog, a do trzeciego, o bardzo wyszukanej nazwie `common`, wpuścimy obu.
 
 ```bash
 sudo mkdir -p /srv/ukos
 cd /srv/ukos
 sudo chown root:root /srv/ukos
 sudo chmod 755 /srv/ukos
-sudo mkdir lab1 lab2 wspolne
+sudo mkdir lab1 lab2 common
 ls -l
 ```
 
@@ -138,7 +103,7 @@ Sprawdźmy, czy to w ogóle działa. Opcja `-u` pozwala nam wykonać jedno polec
 
 ```bash
 sudo -u lab1 whoami
-sudo -u lab1 touch lab1/proba.txt
+sudo -u lab1 touch lab1/test.txt
 sudo -u lab2 ls lab1
 whoami
 ```
@@ -148,38 +113,38 @@ Przy trzecim poleceniu powinniśmy dostać odmowę dostępu. **Nie poprawiajcie 
 ### Wspólne, czyli czyje?
 
 ```bash
-sudo addgroup wymiana
-sudo usermod -aG wymiana lab2
-sudo chgrp wymiana wspolne
-sudo chmod 2770 wspolne
+sudo addgroup exchange
+sudo usermod -aG exchange lab2
+sudo chgrp exchange common
+sudo chmod 2770 common
 ls -ld wspolne
 ```
 
-Założyliśmy grupę `wymiana`, dopisaliśmy do niej użytkownika `lab2` i przypisaliśmy tej grupie katalog. W `-aG` literka `a` jest dość istotna. Chcemy dopisać grupę do tych, które użytkownik już ma. Bez niej moglibyśmy mu przy okazji zabrać pozostałe grupy dodatkowe.
+Założyliśmy grupę `exchange`, dopisaliśmy do niej użytkownika `lab2` i przypisaliśmy tej grupie katalog. W `-aG` literka `a` jest dość istotna. Chcemy dopisać grupę do tych, które użytkownik już ma. Bez niej moglibyśmy mu przy okazji zabrać pozostałe grupy dodatkowe.
 
-Z końcówki `770` wynika, że w katalogu mogą pracować właściciel i grupa. Dwójka z przodu ustawia na katalogu tzw. **setgid**. Dzięki temu nowe pliki będą dostawały grupę katalogu. Za chwilę zobaczymy, po co nam to było.
+Z końcówki `770` wynika, że w katalogu mogą pracować właściciel i grupa. Ta dwójka z przodu ustawia na katalogu tzw. **setgid**. Dzięki temu nowe pliki będą dostawały grupę katalogu. Za chwilę zobaczymy, po co nam to było.
 
 ```bash
-sudo -u lab2 touch wspolne/od_lab2.txt
-sudo -u lab1 touch wspolne/od_lab1.txt
+sudo -u lab2 touch common/od_lab2.txt
+sudo -u lab1 touch common/od_lab1.txt
 ```
 
-Jednemu wyszło, drugiemu nie. Zanim przeczytacie dalej, spróbujcie ustalić dlaczego.
+Jednemu wyszło, drugiemu nie. Czemu?
 
 ```bash
 id lab2
 id lab1
 ```
 
-Do grupy `wymiana` dopisaliśmy na razie tylko użytkownika `lab2`. Dopiszmy do niej również `lab1` i powtórzmy dokładnie to samo polecenie, przy którym przed chwilą dostaliśmy odmowę.
+Do grupy `exchange` dopisaliśmy na razie tylko użytkownika `lab2`. Dopiszmy do niej również `lab1` i powtórzmy dokładnie to samo polecenie, przy którym przed chwilą dostaliśmy odmowę.
 
 ```bash
-sudo usermod -aG wymiana lab1
-sudo -u lab1 touch wspolne/od_lab1.txt
-sudo ls -l wspolne
+sudo usermod -aG exchange lab1
+sudo -u lab1 touch common/od_lab1.txt
+sudo ls -l common
 ```
 
-Porównajcie właścicieli i grupy obu plików. Czy musieliśmy jeszcze raz wykonać `chmod`? A swoją drogą, dlaczego do ostatniego `ls` mogło nam być potrzebne `sudo`, skoro to my ten katalog utworzyliśmy?
+Porównajmy właścicieli i grupy obu plików. Czy musieliśmy jeszcze raz wykonać `chmod`? Czemu?
 
 ## No dobrze, a gdzie ten FTP?
 
@@ -196,8 +161,6 @@ W pliku wpisujemy całe dwie linijki. Bez haseł.
 lab1
 lab2
 ```
-
-W nano zapisujemy przez **Ctrl+O**, potwierdzamy nazwę pliku Enterem i wychodzimy przez **Ctrl+X**.
 
 Oryginalny plik konfiguracyjny ma sporo komentarzy. Zostawimy go sobie do poczytania na długie zimowe wieczory. Zmienimy mu nazwę i utworzymy własny. **Pierwsze polecenie wykonujemy tylko przy pierwszej konfiguracji.**
 
@@ -240,20 +203,20 @@ Zapisujemy plik i uruchamiamy serwer.
 ```bash
 sudo systemctl restart vsftpd
 systemctl is-active vsftpd
-sudo ss -ltnp | grep vsftpd
+sudo ss -tlpn | grep vsftpd
 ```
 
-Chcemy zobaczyć `active`, a niżej **swój adres z końcówką `:21`**. Jeżeli nie widzicie jednego lub drugiego, sprawdźcie adres w drugiej linijce konfiguracji i zajrzyjcie do dziennika.
+Chcemy zobaczyć `active`, a niżej **swój adres z końcówką `:21`**. Jeżeli nie widzicie jednego lub drugiego, to na 98% gdzieś wcześniej nastąpiła literówka. W razie czego, log:
 
 ```bash
-sudo journalctl -u vsftpd -n 15 --no-pager
+sudo journalctl -u vsftpd
 ```
 
 Po poprawkach powtórzcie `restart` i oba sprawdzenia. Zaczekajcie, aż druga osoba też będzie miała działający serwer.
 
-## Lewy i Prawy
+## Łączenie z FTP
 
-Utwórzcie u siebie plik `test.txt`. Nazwa ma być u wszystkich taka sama, za to do środka wpiszcie coś swojego. Jeżeli wszyscy przepiszecie moje `A-47`, to za chwilę bardzo trudno będzie nam ustalić, czy cokolwiek się przekopiowało.
+Utwórzcie u siebie plik `test.txt`. Nazwa ma być u wszystkich taka sama, za to do środka wpiszcie coś swojego. Jeżeli wszyscy przepiszecie treść od prowadzącego, to za chwilę bardzo trudno będzie nam ustalić, czy cokolwiek się przekopiowało.
 
 ```bash
 mkdir -p ~/ukos10
@@ -296,8 +259,8 @@ Odszukajcie w logu `OK UPLOAD`. Porównajcie adres nadawcy z adresem drugiej wir
 W drugim terminalu, na własnej maszynie, zróbcie kopię **otrzymanego** pliku. Tym razem wykonajcie tę operację jako `lab2`.
 
 ```bash
-sudo -u lab2 cp /srv/ukos/wspolne/test.txt /srv/ukos/wspolne/kopia.txt
-sudo ls -l /srv/ukos/wspolne
+sudo -u lab2 cp /srv/ukos/common/test.txt /srv/ukos/common/kopia.txt
+sudo ls -l /srv/ukos/common
 ```
 
 Kto jest właścicielem oryginału, a kto kopii? Porównajcie też grupy obu plików. Zaczekajcie, aż druga osoba zrobi u siebie to samo.
@@ -325,27 +288,3 @@ diff -s test.txt kopia.txt
 ```
 
 Wysłaliśmy plik na drugi komputer, ktoś go tam skopiował, a my pobraliśmy kopię na swój. Oba pliki powinny mieć teraz identyczną zawartość. `diff` pokaże nam ewentualne różnice, a dzięki opcji `-s` odezwie się również wtedy, kiedy żadnych różnic nie znajdzie.
-
-## To teraz sami
-
-Przygotujcie na swoim serwerze katalog, z którego obaj użytkownicy będą mogli pobierać pliki. Żaden z nich nie powinien móc dodać tam nowego pliku, zmienić zawartości istniejącego ani go skasować.
-
-1. W `/srv/ukos` utwórzcie katalog `do_pobrania`. Skopiujcie do niego otrzymany plik `wspolne/test.txt`, nadając kopii nazwę `dane.txt`.
-2. Właścicielem katalogu i kopii ma być `root`, a grupą `wymiana`. Pozostali użytkownicy nie mają do nich dostępu. Zastanówcie się osobno nad prawami do katalogu i do pliku.
-3. Poproście drugą osobę, żeby przez FTP pobrała `do_pobrania/dane.txt` i spróbowała wysłać do tego samego katalogu swój `test.txt`. Sprawdźcie oba konta. Przy zmianie użytkownika wyjdźcie z MC i uruchomcie go ponownie. Pobrany plik możecie za drugim razem zapisać pod inną nazwą.
-4. Pokażcie prowadzącemu pobrany plik, nieudaną próbę wysłania pliku i uprawnienia po stronie serwera. Jak sprawdzicie właściciela samego katalogu, a nie tego, co się w nim znajduje?
-
-Podpowiedź dla tych, którym wyszła połowa zadania. Które uprawnienie pozwala zmienić **treść** pliku, a które pozwala usunąć jego **nazwę z katalogu**?
-
-## Zanim sobie pójdziecie
-
-Obie osoby wychodzą z MC. Po sprawdzeniu zadania wyłączcie serwer i zablokujcie oba ćwiczeniowe hasła. Konta, grupa i katalogi mogą zostać na maszynie.
-
-```bash
-sudo systemctl stop vsftpd
-sudo passwd -l lab1
-sudo passwd -l lab2
-systemctl is-active vsftpd
-```
-
-Tym razem chcemy zobaczyć `inactive`. Wyłączcie Lubuntu. W ustawieniach VirtualBoxa wyłączcie **kartę 2**. Na tym koniec.
